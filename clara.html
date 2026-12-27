@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Clara Home · Projektvorstellung · Martin Baumgartner</title>
+<meta name="description" content="Clara Home: selbst gebaute Haushalts-App auf dem eigenen Homeserver mit Listen, Raumklima, Erinnerungen, Training.">
+<style>
+  :root { --bg:#f6f5f2; --card:#fff; --text:#1d1d1f; --muted:#6b6b70; --accent:#1f5f8b; --line:#e3e1dc; }
+  @media (prefers-color-scheme: dark) { :root { --bg:#141416; --card:#1e1e21; --text:#ececee; --muted:#a0a0a8; --accent:#7fb6dd; --line:#2c2c30; } }
+  * { box-sizing:border-box; }
+  body { margin:0; font:17px/1.55 system-ui,-apple-system,"Segoe UI",sans-serif; background:var(--bg); color:var(--text); }
+  main { max-width:960px; margin:0 auto; padding:48px 20px 64px; }
+  header h1 { font-size:2.2rem; margin:0 0 4px; letter-spacing:-.02em; }
+  header p.sub { margin:0 0 16px; color:var(--muted); font-size:1.05rem; }
+  header p.intro { max-width:640px; }
+  nav.links a { margin-right:18px; color:var(--accent); text-decoration:none; font-weight:600; }
+  h2 { margin:48px 0 16px; font-size:1.3rem; }
+  .grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(280px,1fr)); gap:20px; }
+  .card { background:var(--card); border:1px solid var(--line); border-radius:14px; overflow:hidden; display:flex; flex-direction:column; }
+  .card img, .card .ph { width:100%; aspect-ratio:16/10; object-fit:cover; background:var(--line); display:block; }
+  .card .ph { display:flex; align-items:center; justify-content:center; color:var(--muted); font-size:.9rem; }
+  .card .body { padding:16px 18px 18px; display:flex; flex-direction:column; gap:8px; flex:1; }
+  .card h3 { margin:0; font-size:1.1rem; }
+  .card p { margin:0; color:var(--muted); font-size:.95rem; }
+  .tags { display:flex; flex-wrap:wrap; gap:6px; margin-top:auto; padding-top:6px; }
+  .tags span { font-size:.75rem; border:1px solid var(--line); border-radius:99px; padding:2px 9px; color:var(--muted); }
+  .card p.soon { font-size:.85rem; font-style:italic; }
+  .card a.more { color:var(--accent); font-weight:600; text-decoration:none; font-size:.95rem; }
+  footer { margin-top:64px; padding-top:20px; border-top:1px solid var(--line); color:var(--muted); font-size:.85rem; }
+  footer a { color:inherit; }
+  article.cs { max-width:720px; }
+  article.cs img { max-width:100%; border-radius:12px; margin:8px 0 16px; }
+  article.cs img[alt="Reel-Endcard"] { max-width:280px; }
+  a.back { color:var(--accent); text-decoration:none; font-weight:600; }
+  .phones { display:flex; gap:16px; overflow-x:auto; padding:8px 2px 16px; scroll-snap-type:x mandatory; }
+  .phones figure { margin:0; flex:0 0 230px; scroll-snap-align:start; }
+  article.cs .phones img { width:230px; border-radius:22px; border:1px solid var(--line); margin:0; }
+  .phones figcaption { font-size:.85rem; color:var(--muted); margin-top:6px; }
+  p.note { font-size:.85rem; color:var(--muted); font-style:italic; }
+  a { color:var(--accent); }
+  @media (prefers-color-scheme: dark) {
+    :root { --line:#34343a; }
+    .card img, article.cs > img { filter:brightness(.85) saturate(.9); }
+    article.cs .phones img { border-color:#3a3a40; box-shadow:0 6px 24px rgba(0,0,0,.45); }
+  }
+</style>
+<link rel="stylesheet" href="stil.css?v=7">
+</head>
+<body>
+<main>
+<a class="back" href="index.html#projekte">← Alle Projekte</a>
+<article class="cs">
+<h1>Clara Home</h1>
+<p><strong>Status:</strong> privat im täglichen Einsatz, laufend weiterentwickelt · <strong>Seit:</strong> Herbst 2026 · <strong>Code:</strong> noch nicht veröffentlicht</p>
+<p>Stell dir eine App vor, die genau das kann, was dein Haushalt braucht, und nichts anderes. Fehlt etwas, kommt es als Baustein dazu. Genau das ist Clara Home.</p>
+<p>Eine Haushalts-App, die komplett auf dem eigenen Homeserver läuft: Einkaufslisten, Erinnerungen, Raumklima, Saugroboter, Training und ein Display für den Eingang. Ohne Cloud-Dienst, ohne Werbung, ohne Konto bei einem Anbieter.</p>
+<section class="film klein" id="film-clara" aria-label="Film: Clara Home, eine App, die mitwächst">
+      <canvas role="img" aria-label="Animierter Film ohne Ton: Notizzettel am Kühlschrank werden zu Bausteinen einer eigenen App. Fehlt etwas, beschreibt man es, und ein neuer Baustein entsteht."></canvas>
+      <div class="end">
+        <h2>Clara Home.</h2>
+        <p>Eine App, die mitwächst. Der nächste Baustein ist deine Idee.</p>
+        <div class="btns"><a class="btn" href="#bausteine">Bausteine ansehen</a></div>
+      </div>
+      <div class="bar"><button type="button">Abspielen</button><div class="track"><i></i></div><button type="button">Überspringen</button></div>
+    </section>
+<div class="phones">
+<figure><img src="bilder/clara/clara_start.jpg" alt="Startseite von Clara Home" loading="lazy"><figcaption>Startseite: alles Wichtige ohne Scrollen</figcaption></figure>
+<figure><img src="bilder/clara/clara_listen.jpg" alt="Listen-Übersicht" loading="lazy"><figcaption>Einkaufslisten, Checklisten, Sammlungen</figcaption></figure>
+<figure><img src="bilder/clara/clara_wetter.jpg" alt="Raumklima mit Lüften-Hinweis" loading="lazy"><figcaption>Raumklima aus der eigenen Wetterstation</figcaption></figure>
+<figure><img src="bilder/clara/clara_robbi.jpg" alt="Saugroboter mit Karte und Steuerung" loading="lazy"><figcaption>Saugroboter: Karte bleibt zu Hause</figcaption></figure>
+<figure><img src="bilder/clara/clara_training.jpg" alt="Training mit Wochenziel" loading="lazy"><figcaption>Training mit Wochenzielen</figcaption></figure>
+</div>
+<p class="note">Screenshots mit erfundenen Demodaten, auch der Grundriss ist eine Beispielwohnung.</p>
+<h2>Für alle im Haushalt</h2>
+<p>Gemeinsam nutzen, was alle betrifft. Für dich behalten, was privat ist.</p>
+<ul class="ideen fest">
+      <li><b>Mehrere Benutzer</b>Jede Person hat ihr eigenes Konto und kann mehrere Geräte verbinden.</li>
+      <li><b>Teilen oder privat</b>Bei jeder Liste entscheidest du: für alle oder nur für dich.</li>
+      <li><b>Live auf allen Handys</b>Einer hakt ab, die anderen sehen es sofort.</li>
+      <li><b>Eigene Ansicht</b>Jede Person ordnet ihre Startseite selbst. Trainingsdaten sieht nur, wem sie gehören.</li>
+    </ul>
+<h2>Das Prinzip: ein Baukasten</h2>
+<p>Das Fundament steht: Startseite, Benutzer, Handys verbinden, Daten sichern. Jede neue Idee setzt nur noch darauf auf. So entsteht ein neuer Baustein:</p>
+<ol class="schritte">
+  <li><b>Du beschreibst</b>In normalen Sätzen: „Ich will sehen, wann ich lüften soll.“</li>
+  <li><b>KI hilft bauen</b>Sie schreibt den Code. Du probierst aus und sagst, was noch nicht passt.</li>
+  <li><b>Ein Baustein mehr</b>Er bekommt seinen Platz auf der Startseite. Was du nicht brauchst, schaltest du aus.</li>
+</ol>
+<h2 id="bausteine">Diese Bausteine gibt es schon</h2>
+<ul>
+<li><strong>Listen:</strong> Einkaufslisten mit Live-Abgleich zwischen Geräten, automatischer Sortierung nach Kategorien und Mengen aus dem Text („2 Milch“), dazu Checklisten und Sammlungen, zum Beispiel Rezepte, deren Zutaten mit einem Tipp auf die Einkaufsliste wandern.</li>
+<li><strong>Raumklima:</strong> Werte der <a href="werkstatt.html#wetterstation">selbst gebauten Wetterstation</a> jede Minute, Verlauf als Diagramm, Aussenwetter und ein Lüften-Hinweis, der nur erscheint, wenn Lüften wirklich etwas bringt (absolute Feuchte innen gegen aussen).</li>
+<li><strong>Erinnerungen:</strong> mit Zeitfenster statt Uhrzeit, am Handy angelegt, am Display im Eingang bestätigt.</li>
+<li><strong>Training:</strong> täglicher Check-in, Einheiten, Progression an Geräten, Wochenziele und Streaks. Daten strikt pro Konto.</li>
+<li><strong>Saugroboter:</strong> Status, Akku, Live-Karte mit gefahrener Spur, Raumreinigung per Tipp und Wartungsanzeige für Bürsten und Filter. <br>Warum das wichtig ist: Ein Saugroboter kennt den Grundriss deiner Wohnung und weiss, wann er fährt. Normalerweise läuft das über den Server des Herstellers. Hier nicht: Auf dem Roboter läuft Valetudo, eine freie Software, die ihn von der Hersteller-Cloud löst. Gesteuert wird er direkt im eigenen Netz, und ins Internet darf er gar nicht. Das geht nur mit bestimmten Modellen und erfordert einen einmaligen Umbau.</li>
+<li><strong>Meine Ansicht:</strong> Jede Person ordnet Startseite und Tabs selbst; zwei Themes, hell und dunkel.</li>
+<li><strong>Wanddisplay:</strong> eigene Ansicht für ein Display im Eingang mit Uhr, Wetter, Listen und Erinnerungen (Gehäuse aus dem 3D-Drucker, im Aufbau).</li>
+</ul>
+<h2 id="ideen">Was man noch bauen kann</h2>
+<p>Ideen zum Weiterdenken, noch nicht gebaut oder noch nicht im Einsatz:</p>
+<ul class="ideen">
+  <li><b>Pflanzen giessen</b>Wer ist dran, und welche braucht heute Wasser?</li>
+  <li><b>Essensplan</b>Woche planen, Zutaten landen auf der Einkaufsliste.</li>
+  <li><b>Ämtliplan</b>Wer putzt, wer bringt den Müll raus? Gerecht verteilt, für Familie oder WG.</li>
+  <li><b>Vorräte</b>Was ist noch im Keller, was läuft bald ab?</li>
+  <li><b>Verträge</b>Eine Meldung, bevor die Kündigungsfrist vorbei ist.</li>
+  <li><b>Velo und Auto</b>Service, Reifen und Belege an einem Ort.</li>
+  <li><b>Verliehen</b>Wer hat eigentlich meine Bohrmaschine?</li>
+  <li><b>Deine Idee</b>Was nervt dich jede Woche?</li>
+</ul>
+<h2>Wie sie gebaut ist (für Neugierige)</h2>
+<ul>
+<li><strong>Backend:</strong> Python, FastAPI und SQLite in einem Docker-Container; jedes Modul ist ein Ordner mit API, Datenbank-Migrationen und Oberfläche und lässt sich ein- und ausschalten.</li>
+<li><strong>Frontend:</strong> installierbare Web-App (PWA) ohne Build-Schritt und ohne Framework: HTML, CSS und JavaScript-Module, mobil zuerst.</li>
+<li><strong>Sicherheit:</strong> keine Passwörter. Geräte werden einmalig mit einem 15-Minuten-Code gekoppelt; in der Datenbank liegen nur Hashes. Erreichbar nur im eigenen Netz bzw. über ein privates VPN, nie offen im Internet.</li>
+<li><strong>Qualität:</strong> automatische Tests für Kern und Module, Datenbank-Sicherung vor jeder Migration, versionierte Deploys mit Änderungsprotokoll. Gewohnheiten aus meinem Berufsalltag in der technischen Compliance.</li>
+</ul>
+<h2>Warum selbst gebaut</h2>
+<p>Fertige Apps decken immer nur einen Teil ab, wollen ein Konto in ihrer Cloud und verschwinden irgendwann. Clara Home bündelt, was der Haushalt wirklich braucht, an einem Ort, und die Daten bleiben zu Hause.</p>
+<p>Wie der Server dahinter aufgebaut ist, zeige ich auf der Seite <a href="homeserver.html">Mein Homeserver</a>.</p>
+<p>Den Code veröffentliche ich vielleicht später, wenn er sich ohne meine Heimumgebung einrichten lässt.</p>
+</article>
+<footer>© 2026 Martin Baumgartner · <a href="mailto:kontakt@martin-baumgartner.com">Kontakt</a> · Alle Rechte vorbehalten: Texte, Bilder, Filme und Code dieser Website dürfen nur mit Erlaubnis verwendet werden. Für verlinkte Projekte auf GitHub gelten die Angaben im jeweiligen Repository. · Keine Cookies, kein Tracking. Der Hoster (GitHub Pages, USA) speichert technisch notwendige Server-Protokolle, darunter die IP-Adresse.</footer>
+</main>
+<script src="film_kern.js?v=7"></script>
+<script src="film_clara.js?v=7"></script>
+</body>
+</html>

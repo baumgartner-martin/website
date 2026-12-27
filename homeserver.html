@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Homeserver · Konzept · Martin Baumgartner</title>
+<meta name="description" content="Wie mein Homeserver aufgebaut ist: Mini-PC, Docker, VPN statt offener Ports, Backups. Als Inspiration zum Selbsthosten.">
+<style>
+  :root { --bg:#f6f5f2; --card:#fff; --text:#1d1d1f; --muted:#6b6b70; --accent:#1f5f8b; --line:#e3e1dc; }
+  @media (prefers-color-scheme: dark) { :root { --bg:#141416; --card:#1e1e21; --text:#ececee; --muted:#a0a0a8; --accent:#7fb6dd; --line:#2c2c30; } }
+  * { box-sizing:border-box; }
+  body { margin:0; font:17px/1.55 system-ui,-apple-system,"Segoe UI",sans-serif; background:var(--bg); color:var(--text); }
+  main { max-width:960px; margin:0 auto; padding:48px 20px 64px; }
+  header h1 { font-size:2.2rem; margin:0 0 4px; letter-spacing:-.02em; }
+  header p.sub { margin:0 0 16px; color:var(--muted); font-size:1.05rem; }
+  header p.intro { max-width:640px; }
+  nav.links a { margin-right:18px; color:var(--accent); text-decoration:none; font-weight:600; }
+  h2 { margin:48px 0 16px; font-size:1.3rem; }
+  .grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(280px,1fr)); gap:20px; }
+  .card { background:var(--card); border:1px solid var(--line); border-radius:14px; overflow:hidden; display:flex; flex-direction:column; }
+  .card img, .card .ph { width:100%; aspect-ratio:16/10; object-fit:cover; background:var(--line); display:block; }
+  .card .ph { display:flex; align-items:center; justify-content:center; color:var(--muted); font-size:.9rem; }
+  .card .body { padding:16px 18px 18px; display:flex; flex-direction:column; gap:8px; flex:1; }
+  .card h3 { margin:0; font-size:1.1rem; }
+  .card p { margin:0; color:var(--muted); font-size:.95rem; }
+  .tags { display:flex; flex-wrap:wrap; gap:6px; margin-top:auto; padding-top:6px; }
+  .tags span { font-size:.75rem; border:1px solid var(--line); border-radius:99px; padding:2px 9px; color:var(--muted); }
+  .card p.soon { font-size:.85rem; font-style:italic; }
+  .card a.more { color:var(--accent); font-weight:600; text-decoration:none; font-size:.95rem; }
+  footer { margin-top:64px; padding-top:20px; border-top:1px solid var(--line); color:var(--muted); font-size:.85rem; }
+  footer a { color:inherit; }
+  article.cs { max-width:720px; }
+  article.cs img { max-width:100%; border-radius:12px; margin:8px 0 16px; }
+  article.cs img[alt="Reel-Endcard"] { max-width:280px; }
+  a.back { color:var(--accent); text-decoration:none; font-weight:600; }
+  .phones { display:flex; gap:16px; overflow-x:auto; padding:8px 2px 16px; scroll-snap-type:x mandatory; }
+  .phones figure { margin:0; flex:0 0 230px; scroll-snap-align:start; }
+  article.cs .phones img { width:230px; border-radius:22px; border:1px solid var(--line); margin:0; }
+  .phones figcaption { font-size:.85rem; color:var(--muted); margin-top:6px; }
+  p.note { font-size:.85rem; color:var(--muted); font-style:italic; }
+  a { color:var(--accent); }
+  @media (prefers-color-scheme: dark) {
+    :root { --line:#34343a; }
+    .card img, article.cs > img { filter:brightness(.85) saturate(.9); }
+    article.cs .phones img { border-color:#3a3a40; box-shadow:0 6px 24px rgba(0,0,0,.45); }
+  }
+  .arch { background:var(--card); border:1px solid var(--line); border-radius:14px; padding:18px; margin:16px 0 8px; }
+  .arch svg { width:100%; max-width:440px; height:auto; display:block; margin:0 auto; }
+  .arch text { font:13px system-ui,-apple-system,sans-serif; fill:var(--text); }
+  .arch text.m { fill:var(--muted); font-size:11px; }
+  .arch .box { fill:var(--bg); stroke:var(--line); stroke-width:1.5; }
+  .arch .hl { fill:none; stroke:var(--accent); stroke-width:1.5; stroke-dasharray:5 4; }
+  .arch .ln { stroke:var(--muted); stroke-width:1.3; fill:none; }
+  table.svc { width:100%; border-collapse:collapse; font-size:.95rem; margin:8px 0 16px; }
+  table.svc td { border-top:1px solid var(--line); padding:8px 6px; vertical-align:top; }
+  table.svc td:first-child { font-weight:600; white-space:nowrap; }
+  .wide { overflow-x:auto; margin:8px 0 16px; border:1px solid var(--line); border-radius:12px; width:min(920px, calc(100vw - 40px)); }
+  .wide img { display:block; width:100%; margin:0 !important; border-radius:0 !important; max-width:none !important; }
+  @media (max-width:760px) { .wide img { min-width:760px; } }
+</style>
+<link rel="stylesheet" href="stil.css">
+</head>
+<body>
+<main>
+<a class="back" href="index.html#projekte">← Alle Projekte</a>
+<article class="cs">
+<h1>Mein Homeserver</h1>
+<p><strong>Was:</strong> ein Mini-PC im Regal, auf dem Dateien, Fotos, Kalender und <a href="clara.html">Clara Home</a> laufen · <strong>Seit:</strong> 2026 · <strong>Ziel:</strong> eigene Daten zu Hause statt in fremden Clouds</p>
+<p>Keine Anleitung zum Abtippen, sondern ein Überblick, wie das bei mir zusammenspielt. Als Anregung, falls du selbst mit Selbsthosting anfangen willst.</p>
+<div class="arch" aria-label="Schema: Geräte verbinden sich über ein privates VPN mit dem Homeserver; dort laufen die Dienste in Docker-Containern; Backup auf eine eigene Festplatte; Geräte im Heimnetz ohne Internet">
+<svg viewBox="0 0 360 600" role="img"><rect class="box" x="10" y="10" width="340" height="62" rx="12"/><text x="180" y="34" text-anchor="middle" font-weight="600">Unterwegs: Handy · Laptop · Tablet</text><text x="180" y="56" text-anchor="middle" class="m">kein offener Port im Router</text><path class="ln" d="M180 72 V104"/><text x="190" y="93" class="m">privates VPN (WireGuard)</text><rect class="hl" x="10" y="104" width="340" height="356" rx="14"/><text x="180" y="128" text-anchor="middle" font-weight="600">Homeserver · Mini-PC · Ubuntu LTS</text><text x="180" y="146" text-anchor="middle" class="m">Dienste nur lokal, HTTPS über das VPN</text><rect class="box" x="24" y="160" width="150" height="48" rx="8"/><text x="99.0" y="181" text-anchor="middle">Nextcloud</text><text x="99.0" y="198" text-anchor="middle" class="m">Dateien, Kalender</text><rect class="box" x="186" y="160" width="150" height="48" rx="8"/><text x="261.0" y="181" text-anchor="middle">Immich</text><text x="261.0" y="198" text-anchor="middle" class="m">Fotos</text><rect class="box" x="24" y="216" width="150" height="48" rx="8"/><text x="99.0" y="237" text-anchor="middle">Paperless-ngx</text><text x="99.0" y="254" text-anchor="middle" class="m">Dokumente, OCR</text><rect class="box" x="186" y="216" width="150" height="48" rx="8"/><text x="261.0" y="237" text-anchor="middle">Clara Home</text><text x="261.0" y="254" text-anchor="middle" class="m">Haushalts-App</text><rect class="box" x="24" y="272" width="150" height="48" rx="8"/><text x="99.0" y="293" text-anchor="middle">Pi-hole</text><text x="99.0" y="310" text-anchor="middle" class="m">DNS, Werbefilter</text><rect class="box" x="186" y="272" width="150" height="48" rx="8"/><text x="261.0" y="293" text-anchor="middle">Lokales LLM</text><text x="261.0" y="310" text-anchor="middle" class="m">Experimente</text><text x="180" y="342" text-anchor="middle" class="m">alles in Docker · eigene Benutzer, minimale Rechte</text><rect class="box" x="24" y="356" width="150" height="48" rx="8"/><text x="99.0" y="377" text-anchor="middle">System + Daten</text><text x="99.0" y="394" text-anchor="middle" class="m">2 SSDs</text><rect class="box" x="186" y="356" width="150" height="48" rx="8"/><text x="261.0" y="377" text-anchor="middle">Backup-HDD</text><text x="261.0" y="394" text-anchor="middle" class="m">wöchentlich, 60 Tage</text><path class="ln" d="M174 380 H186"/><text x="180" y="438" text-anchor="middle" class="m">Restore getestet · Offsite-Kopie folgt</text><path class="ln" d="M180 460 V492"/><rect class="box" x="10" y="492" width="340" height="98" rx="12"/><text x="180" y="518" text-anchor="middle" font-weight="600">Heimnetz</text><text x="180" y="544" text-anchor="middle">Wetterstation · Saugroboter · 3D-Drucker</text><text x="180" y="568" text-anchor="middle" class="m">lokal angebunden, Saugroboter ohne Internet</text></svg></div>
+<p class="note">Vereinfachtes Schema, ohne Details aus meinem Netz.</p>
+<h2>Das Schaltbild</h2>
+<p>Alle Geräte, Apps und Verbindungen auf einen Blick, vom iPhone über die verschlüsselte Verbindung bis zum Saugroboter ohne Internet. Antippen zum Vergrössern.</p>
+<div class="wide"><a href="bilder/homeserver_schaltbild.svg"><img src="bilder/homeserver_schaltbild.svg" alt="Schaltbild: Geräte verbinden sich über Tailscale mit dem Homeserver; SSH per Termius und Terminal nur mit Schlüssel; Dienste in Docker; Exit Node und DNS über Pi-hole; Heimnetz mit Router, Wetterstation, Saugroboter ohne Internet, 3D-Drucker über Route, Wanddisplay im Aufbau"></a></div>
+<h2>Die Hardware</h2>
+<ul>
+<li><strong>Mini-PC:</strong> Lenovo ThinkCentre Tiny, gebraucht gekauft, mit Intel Core i5 der 8. Generation (stromsparende T-Variante) und 16 GB RAM. Leise, sparsam und genug für ein Dutzend Dienste.</li>
+<li><strong>Drei Datenträger mit klaren Rollen:</strong> eine NVMe-SSD mit 512 GB für System und Dienste, eine zweite SSD mit 1 TB für Daten und Experimente, eine externe Festplatte mit 4 TB nur für Backups. Für den Anfang reichen eine SSD und eine Backup-Platte.</li>
+<li><strong>Ubuntu LTS</strong> als Betriebssystem: langweilig im besten Sinn, Updates für Jahre.</li>
+</ul>
+<h2>Was darauf läuft</h2>
+<table class="svc">
+<tr><td>Nextcloud</td><td>Dateien synchronisieren, Kalender und Kontakte, ersetzt iCloud Drive und Google Kalender. Meine Notizen (Obsidian) laufen auch darüber.</td></tr>
+<tr><td>Immich</td><td>Fotos vom Handy automatisch sichern, mit Gesichtern, Karte und Alben. Fühlt sich an wie Google Fotos, liegt aber zu Hause.</td></tr>
+<tr><td>Paperless-ngx</td><td>Briefe und Rechnungen scannen, Texterkennung, Volltextsuche. Nie mehr Ordner durchblättern.</td></tr>
+<tr><td>Pi-hole</td><td>DNS-Server mit Werbe- und Trackerfilter für alle Geräte, über das VPN auch unterwegs.</td></tr>
+<tr><td><a href="clara.html">Clara Home</a></td><td>meine eigene Haushalts-App: Listen, Raumklima, Erinnerungen, Saugroboter.</td></tr>
+<tr><td>Lokales LLM</td><td>ein kleines Sprachmodell zum Ausprobieren, ganz ohne Cloud.</td></tr>
+</table>
+<h2>Die Grundregeln</h2>
+<ul>
+<li><strong>Nichts offen im Internet.</strong> Im Router ist keine Portfreigabe eingerichtet, also kein Zugang von aussen ins Heimnetz. Von unterwegs läuft alles über ein VPN, eine verschlüsselte Verbindung nur für die eigenen Geräte. Ich nutze dafür Tailscale, das auf dem offenen Verfahren WireGuard aufbaut. Wer nicht im VPN ist, sieht den Server gar nicht.</li>
+<li><strong>Dienste nur lokal.</strong> Die Container lauschen nur auf dem Server selbst; nach aussen reicht sie das VPN mit HTTPS-Zertifikat weiter. So ist jeder Dienst einzeln freigegeben.</li>
+<li><strong>Alles in Docker.</strong> Jeder Dienst mit eigener Compose-Datei: sauber getrennt, leicht zu aktualisieren, leicht wieder zu entfernen.</li>
+<li><strong>Getrennte Benutzer.</strong> Automatisierungen laufen unter eigenen Konten mit genau den Rechten, die sie brauchen, nicht als Admin.</li>
+<li><strong>Geräte ohne Internet, wo es geht.</strong> Der Saugroboter läuft mit freier Firmware (Valetudo) und darf per Firewall nicht nach draussen. Er braucht es auch nicht.</li>
+<li><strong>Unterwegs über zu Hause.</strong> In fremden WLANs leite ich den Verkehr über den Heimanschluss (Exit Node): verschlüsselt, mit Werbefilter.</li>
+<li><strong>Alles aufschreiben.</strong> Jede Änderung kommt mit Datum in ein Änderungsprotokoll. Nach drei Monaten weiss man sonst nicht mehr, warum etwas so ist.</li>
+</ul>
+<h2>Backup</h2>
+<p>Jeden Sonntag nachts sichert ein Skript die Daten aller Dienste als datierte Archive auf die Backup-Platte, 60 Tage lang. Fotos werden gespiegelt. Wichtigster Schritt: <strong>einmal wirklich zurückspielen</strong>. Ein Backup, das nie getestet wurde, ist nur eine Hoffnung.</p>
+<p>Ehrlich: Eine Kopie ausser Haus fehlt mir noch. Steht ganz oben auf der Liste.</p>
+<h2>Was ich dabei gelernt habe</h2>
+<ul>
+<li><strong>DNS ist heikel.</strong> Als ich den eigenen DNS-Server eingeführt habe, stand im Router kurz der Server als Gateway statt nur als DNS, und das ganze Heimnetz war offline. Seitdem gibt es einen aufgeschriebenen Rückweg für den Notfall.</li>
+<li><strong>Logs wachsen still.</strong> Eine Protokolldatei war unbemerkt auf fast 4 GB gewachsen. Log-Rotation von Anfang an einrichten.</li>
+<li><strong>Festplatten nach dem Neustart prüfen.</strong> Die Backup-Platte wurde nach einem Neustart nicht automatisch eingebunden. Das Backup-Skript prüft jetzt zuerst, ob sie da ist, und bricht sonst ab.</li>
+<li><strong>Klein anfangen.</strong> Ein Dienst, der wirklich genutzt wird, ist mehr wert als zehn, die man pflegen muss. Zwei Dienste habe ich wieder abgeschaltet.</li>
+</ul>
+<p>Wie ich auf dem Server mit einem KI-Assistenten in meinen Notizen arbeite, steht auf der Seite <a href="claude_vault.html">Claude Code und Wissens-Vault</a>.</p>
+<h2 id="hardware">Welcher Mini-PC passt?</h2>
+<p>Ein gebrauchtes Bürogerät im Kleinformat reicht, zum Beispiel Lenovo ThinkCentre Tiny, Dell OptiPlex Micro oder HP EliteDesk Mini. Sie sind leise, sparsam und für Dauerbetrieb gut geeignet. Darauf würde ich achten:</p>
+<table class="svc">
+<tr><td>Prozessor</td><td><strong>Intel Core i5 ab 8. Generation, gern mit „T“ am Ende (zum Beispiel i5-8500T).</strong> Sechs Kerne reichen für viele Dienste. „T“ steht für die stromsparende Variante.</td></tr>
+<tr><td>RAM</td><td><strong>16 GB, mindestens 8 GB.</strong> Der Arbeitsspeicher: Jeder Dienst braucht etwas davon, die Fotoverwaltung am meisten. Bei vielen Geräten lässt er sich später erweitern.</td></tr>
+<tr><td>SSD</td><td><strong>512 GB, bei vielen Fotos und Videos 1 TB.</strong> Für System, Programme und Daten. Eine NVMe-SSD ist schneller als eine mit SATA-Anschluss, beides funktioniert.</td></tr>
+<tr><td>Backup</td><td><strong>Separate externe Festplatte, mindestens doppelt so gross wie die Daten.</strong> Eine Kopie auf derselben SSD ist kein Backup.</td></tr>
+<tr><td>Netzwerk</td><td><strong>Gigabit-LAN, per Kabel am Router.</strong> Stabiler und schneller als WLAN.</td></tr>
+</table>
+<p>Eine eigene Grafikkarte braucht es nicht. Vor dem Kauf prüfen: Netzteil dabei, SSD eingebaut, kein BIOS-Passwort gesetzt.</p>
+<h2>Wenn du anfangen willst</h2>
+<ol>
+<li>Gebrauchten Mini-PC besorgen (<a href="#hardware">Empfehlung oben</a>), Ubuntu LTS und Docker installieren.</li>
+<li>Tailscale einrichten. Dann musst du nie einen Port im Router öffnen.</li>
+<li>Mit <em>einem</em> Dienst starten, den du täglich brauchst (bei vielen: Fotos mit Immich).</li>
+<li>Backup einrichten <em>und testen</em>, bevor echte Daten drauf landen.</li>
+</ol>
+</article>
+<footer>© 2026 Martin Baumgartner · <a href="mailto:kontakt@martin-baumgartner.com">Kontakt</a> · Alle Rechte vorbehalten: Texte, Bilder, Filme und Code dieser Website dürfen nur mit Erlaubnis verwendet werden. Für verlinkte Projekte auf GitHub gelten die Angaben im jeweiligen Repository. · Keine Cookies, kein Tracking. Der Hoster (GitHub Pages, USA) speichert technisch notwendige Server-Protokolle, darunter die IP-Adresse.</footer>
+</main>
+</body>
+</html>

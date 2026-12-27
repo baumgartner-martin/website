@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Hol deine Daten nach Hause · Martin Baumgartner</title>
+<meta name="description" content="Selbsthosten in anderthalb Minuten: Fotos, Termine und Dokumente auf einem kleinen Computer zu Hause statt bei fremden Anbietern.">
+<meta name="theme-color" content="#0a0b0e">
+<link rel="stylesheet" href="stil.css?v=7">
+<style>
+  * { box-sizing:border-box; }
+  body { margin:0; font:17px/1.55 system-ui,-apple-system,"Segoe UI",sans-serif; background:var(--bg); color:var(--text); -webkit-font-smoothing:antialiased; }
+  a { color:var(--warm); }
+  .text { max-width:960px; margin:0 auto; padding:72px 24px 40px; }
+  .text h2 { font-size:clamp(1.6rem,3.4vw,2.4rem); letter-spacing:-.03em; line-height:1.12; margin:0 0 28px; }
+  .rows { display:grid; grid-template-columns:repeat(auto-fit,minmax(240px,1fr)); gap:28px; }
+  .rows div { border-top:1px solid var(--line); padding-top:14px; }
+  .rows b { display:block; margin-bottom:4px; }
+  .rows span { color:var(--muted); }
+  footer { max-width:960px; margin:0 auto; padding:24px; border-top:1px solid var(--line); color:var(--muted); font-size:.85rem; }
+</style>
+</head>
+<body>
+<section class="film" id="film" aria-label="Trailer: Hol deine Daten nach Hause">
+  <canvas id="c" role="img" aria-label="Animierter Trailer ohne Ton: Fotos, Termine und Dokumente verschwinden in fremde Clouds, kommen auf einen kleinen Computer zu Hause zurück und sind nur für dich auch unterwegs erreichbar."></canvas>
+  <a class="back" href="index.html#projekte">← Alle Projekte</a>
+  <div class="end" id="end">
+    <h1>Fang klein an.</h1>
+    <p>Ein kleiner gebrauchter Computer und ein erster Baustein. Mehr braucht es am Anfang nicht.</p>
+    <div class="btns"><a class="btn" href="homeserver.html">So läuft es bei mir</a><a class="btn alt" href="clara.html">Clara Home ansehen</a></div>
+  </div>
+  <div class="bar"><button id="play" type="button">Pause</button><div class="track"><i id="pos"></i></div><button id="skip" type="button">Überspringen</button></div>
+</section>
+
+<section class="text">
+  <h2>Was es bringt und was es braucht</h2>
+  <div class="rows">
+    <div><b>Du behältst die Kontrolle</b><span>Fotos, Kalender und Dokumente liegen auf deinem eigenen Gerät, nicht beim Anbieter.</span></div>
+    <div><b>Du baust, was dir fehlt</b><span>Eine eigene App darf genau das können, was dein Haushalt braucht.</span></div>
+    <div><b>Du kümmerst dich selbst</b><span>Aktualisieren und Sicherheitskopien sind deine Sache. Wer das nicht mag, ist bei einem Anbieter besser aufgehoben.</span></div>
+  </div>
+</section>
+<footer>© 2026 Martin Baumgartner · <a href="mailto:kontakt@martin-baumgartner.com">Kontakt</a> · Alle Rechte vorbehalten: Texte, Bilder, Filme und Code dieser Website dürfen nur mit Erlaubnis verwendet werden. Für verlinkte Projekte auf GitHub gelten die Angaben im jeweiligen Repository. · Keine Cookies, kein Tracking. Der Hoster (GitHub Pages, USA) speichert technisch notwendige Server-Protokolle, darunter die IP-Adresse.</footer>
+
+<script src="film_kern.js?v=7"></script>
+<script src="film.js?v=7"></script>
+</body>
+</html>

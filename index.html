@@ -1,0 +1,231 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Martin Baumgartner · Gebaut, getestet, geteilt</title>
+<meta name="description" content="Martin Baumgartner: Technische Compliance in Pharma, Automatisierung, Maker-Projekte und 3D-Druck.">
+<style>
+  :root { --bg:#f6f5f2; --card:#fff; --text:#1d1d1f; --muted:#6b6b70; --accent:#1f5f8b; --line:#e3e1dc; }
+  @media (prefers-color-scheme: dark) { :root { --bg:#141416; --card:#1e1e21; --text:#ececee; --muted:#a0a0a8; --accent:#7fb6dd; --line:#2c2c30; } }
+  * { box-sizing:border-box; }
+  body { margin:0; font:17px/1.55 system-ui,-apple-system,"Segoe UI",sans-serif; background:var(--bg); color:var(--text); }
+  main { max-width:960px; margin:0 auto; padding:48px 20px 64px; }
+  header p.name { margin:0 0 6px; font-weight:600; font-size:.95rem; letter-spacing:.04em; text-transform:uppercase; color:var(--accent); }
+  header h1 { font-size:clamp(2rem,6vw,2.8rem); line-height:1.1; margin:0 0 10px; letter-spacing:-.02em; }
+  header p.sub { margin:0 0 16px; color:var(--muted); font-size:1.05rem; }
+  header p.intro { max-width:640px; }
+  nav.links a { margin-right:18px; color:var(--accent); text-decoration:none; font-weight:600; }
+  h2 { margin:48px 0 16px; font-size:1.3rem; }
+  .grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(280px,1fr)); gap:20px; }
+  .card { background:var(--card); border:1px solid var(--line); border-radius:14px; overflow:hidden; display:flex; flex-direction:column; }
+  .card img, .card .ph { width:100%; aspect-ratio:4/3; object-fit:cover; background:var(--line); display:block; }
+  .card .ph { display:flex; align-items:center; justify-content:center; color:var(--muted); font-size:.9rem; }
+  .card .body { padding:16px 18px 18px; display:flex; flex-direction:column; gap:8px; flex:1; }
+  .card h3 { margin:0; font-size:1.1rem; }
+  .card p { margin:0; color:var(--muted); font-size:.95rem; }
+  .tags { display:flex; flex-wrap:wrap; gap:6px; margin-top:auto; padding-top:6px; }
+  .tags span { font-size:.75rem; border:1px solid var(--line); border-radius:99px; padding:2px 9px; color:var(--muted); }
+  .card p.soon { font-size:.85rem; font-style:italic; }
+  .card a.more { color:var(--accent); font-weight:600; text-decoration:none; font-size:.95rem; }
+  footer { margin-top:64px; padding-top:20px; border-top:1px solid var(--line); color:var(--muted); font-size:.85rem; }
+  footer a { color:inherit; }
+  a { color:var(--accent); }
+  @media (prefers-color-scheme: dark) {
+    :root { --line:#34343a; }
+    .card img, article.cs > img { filter:brightness(.85) saturate(.9); }
+    article.cs .phones img { border-color:#3a3a40; box-shadow:0 6px 24px rgba(0,0,0,.45); }
+  }
+  section.about { max-width:640px; }
+  section.about p { margin:0 0 12px; }
+  section.about a.more { color:var(--accent); font-weight:600; text-decoration:none; }
+  html { scroll-behavior:smooth; }
+</style>
+<link rel="stylesheet" href="stil.css?v=7">
+</head>
+<body>
+<main>
+  <nav class="kopf"><a href="#projekte">Projekte</a><a href="#clara">Clara Home</a><a href="werkstatt.html">Werkstatt</a><a href="#ueber-mich">Über mich</a></nav>
+  <header class="einstieg">
+    <h1>Gebaut, getestet, geteilt.</h1>
+    <p class="intro">Hallo, ich bin Martin. Ich baue in meiner Freizeit Dinge, die im Alltag nützen. Hier zeige ich meine Projekte und wie sie entstanden sind, zum Anschauen und Nachbauen. Auch Projekte, die nicht funktioniert haben, gehören dazu.</p>
+    <p class="wahl">Was interessiert dich?</p>
+    <ul class="themen">
+      <li><a href="#selbsthosten"><b>Selbst hosten</b>Eigene Cloud auf einem Server zu Hause</a></li>
+      <li><a href="#clara"><b>Clara Home</b>Selbst gebaute App für den Haushalt</a></li>
+      <li><a href="#elektronik"><b>Elektronik</b>Wetterstation und Mini-Stempeluhr</a></li>
+      <li><a href="#web"><b>Web-Projekte</b>Sonnenuntergangs-Prognose, Online-Shop</a></li>
+      <li><a href="#3d-druck"><b>3D-Druck</b>Selbst konstruierte Teile</a></li>
+      <li><a href="#ueber-mich"><b>Über mich</b>Beruf, Hobby, Kontakt</a></li>
+    </ul>
+  </header>
+
+  <div id="projekte"></div>
+  <section class="thema" id="selbsthosten">
+    <h2>Selbst hosten</h2>
+    <p class="lead">Selbst hosten heisst: Dienste, die sonst bei Google, Apple oder einem Gerätehersteller laufen, betreibt man auf einem eigenen Server. Bei mir sind das Dateien, Kalender, Fotos und die Haushalts-App. Auch der Saugroboter kommt ohne Hersteller-Cloud aus. Der Film zeigt in anderthalb Minuten, was das bringt.</p>
+    <section class="film mittel" id="film" aria-label="Film: Hol deine Daten nach Hause">
+      <canvas id="c" role="img" aria-label="Animierter Film ohne Ton: Fotos, Termine und Dokumente verschwinden bei fremden Anbietern, kommen auf einen kleinen Computer zu Hause zurück und sind nur für dich auch unterwegs erreichbar."></canvas>
+      <div class="end" id="end">
+        <h2>Fang klein an.</h2>
+        <p>Ein kleiner gebrauchter Computer und ein erster Baustein. Mehr braucht es am Anfang nicht.</p>
+        <div class="btns"><a class="btn" href="homeserver.html">So läuft es bei mir</a><a class="btn alt" href="#clara">Clara Home ansehen</a></div>
+      </div>
+      <div class="bar"><button id="play" type="button">Pause</button><div class="track"><i id="pos"></i></div><button id="skip" type="button">Überspringen</button></div>
+    </section>
+    <div class="grid">
+    <article class="card">
+      <img src="bilder/selbsthosten_karte.jpg" alt="Kleiner Computer auf einem Regalbrett, Fotos und Termine fliegen hinein">
+      <div class="body">
+        <h3>Homeserver</h3>
+        <p>Ein gebrauchter Mini-PC im Regal ersetzt mehrere Cloud-Dienste. Ein Intel Core i5 ab der 8. Generation, 16 GB Arbeitsspeicher (RAM) und eine SSD mit 512 GB reichen dafür gut aus. Jeder Dienst läuft getrennt in einem Docker-Container, also in einer eigenen, abgeschlossenen Umgebung. Zugriff von unterwegs gibt es nur über ein VPN, eine verschlüsselte Verbindung für die eigenen Geräte. Einmal pro Woche läuft ein Backup, und das Zurückspielen ist getestet.</p>
+        <a class="more" href="homeserver.html">Konzept ansehen&nbsp;→</a>
+        <a class="more" href="homeserver.html#hardware">Welcher Mini-PC passt?&nbsp;→</a>
+        <div class="tags"><span>Ubuntu</span><span>Docker</span><span>Tailscale</span><span>Nextcloud</span><span>Immich</span></div>
+      </div>
+    </article>
+    <article class="card">
+      <img src="bilder/claude_vault_karte.jpg" alt="Schema: Claude Code arbeitet auf dem Homeserver im Wissens-Vault">
+      <div class="body">
+        <h3>KI-Assistent für meine Notizen</h3>
+        <p>Claude Code, ein KI-Assistent von Anthropic, arbeitet auf dem Server direkt in meiner Notizsammlung, dem Wissens-Vault. Ich steuere ihn vom Handy. Er hat feste Regeln, eingeschränkte Rechte und führt zu jedem Projekt ein Protokoll.</p>
+        <a class="more" href="claude_vault.html">Konzept ansehen&nbsp;→</a>
+        <div class="tags"><span>Claude Code</span><span>Obsidian</span><span>Markdown</span><span>Workflow</span></div>
+      </div>
+    </article>
+    </div>
+  </section>
+
+  <section class="thema" id="clara">
+    <h2>Clara Home: eine App, die mitwächst</h2>
+    <p class="lead">Clara Home ist meine selbst gebaute App für den Haushalt: Einkaufen, Raumluft, Erinnerungen und Saugroboter an einem Ort, auf jedem Handy im Haus. Fehlt etwas, kommt ein neuer Baustein dazu. Herunterladen kann man sie nicht. Ich zeige, wie sie aufgebaut ist und wie du mit einem KI-Assistenten etwas Ähnliches bauen kannst.</p>
+    <div class="btns oben"><a class="btn" href="clara.html">Clara Home genauer ansehen</a></div>
+    <section class="film klein" id="film-clara" aria-label="Film: Clara Home, eine App, die mitwächst">
+      <canvas role="img" aria-label="Animierter Film ohne Ton: Notizzettel am Kühlschrank werden zu Bausteinen einer eigenen App. Fehlt etwas, beschreibt man es, und ein neuer Baustein entsteht."></canvas>
+      <div class="end">
+        <h2>Clara Home.</h2>
+        <p>Eine App, die mitwächst. Der nächste Baustein ist deine Idee.</p>
+        <div class="btns"><a class="btn" href="clara.html">Genauer ansehen</a></div>
+      </div>
+      <div class="bar"><button type="button">Abspielen</button><div class="track"><i></i></div><button type="button">Überspringen</button></div>
+    </section>
+    <div class="handys">
+      <figure><img src="bilder/clara/clara_start.jpg" alt="Startseite von Clara Home" width="780" height="1688" loading="lazy"><figcaption><b>Der Tag auf einen Blick</b>Was ansteht, was fehlt, wie die Luft ist.</figcaption></figure>
+      <figure><img src="bilder/clara/clara_listen.jpg" alt="Listen in Clara Home" width="780" height="1688" loading="lazy"><figcaption><b>Gemeinsam einkaufen</b>Sortiert nach Kategorien, Mengen inklusive.</figcaption></figure>
+      <figure><img src="bilder/clara/clara_wetter.jpg" alt="Raumklima in Clara Home" width="780" height="1688" loading="lazy"><figcaption><b>Lüften, wenn es etwas bringt</b>Mit Werten der selbst gebauten Wetterstation.</figcaption></figure>
+      <figure><img src="bilder/clara/clara_robbi.jpg" alt="Saugroboter in Clara Home" width="780" height="1688" loading="lazy"><figcaption><b>Saugroboter steuern</b>Raum antippen, los. Die Karte deiner Wohnung bleibt zu Hause und liegt auf keinem fremden Server.</figcaption></figure>
+    </div>
+    <p class="demo">Bildschirmfotos mit erfundenen Beispieldaten. Seitlich wischen für mehr.</p>
+    <h3 class="klein">Für alle im Haushalt</h3>
+    <p>Gemeinsam nutzen, was alle betrifft. Für dich behalten, was privat ist.</p>
+    <ul class="ideen fest">
+      <li><b>Mehrere Benutzer</b>Jede Person hat ihr eigenes Konto und kann mehrere Geräte verbinden.</li>
+      <li><b>Teilen oder privat</b>Bei jeder Liste entscheidest du: für alle oder nur für dich.</li>
+      <li><b>Live auf allen Handys</b>Einer hakt ab, die anderen sehen es sofort.</li>
+      <li><b>Eigene Ansicht</b>Jede Person ordnet ihre Startseite selbst. Trainingsdaten sieht nur, wem sie gehören.</li>
+    </ul>
+    <h3 class="klein">Das Prinzip: ein Baukasten</h3>
+    <p>Das Fundament steht: Startseite, Benutzer, Handys verbinden, Daten sichern. Jede neue Idee setzt nur noch darauf auf.</p>
+    <ol class="schritte">
+      <li><b>Du beschreibst</b>In normalen Sätzen: „Ich will sehen, wann ich lüften soll.“</li>
+      <li><b>KI hilft bauen</b>Sie schreibt den Code. Du probierst aus und sagst, was noch nicht passt.</li>
+      <li><b>Ein Baustein mehr</b>Er bekommt seinen Platz auf der Startseite. Was du nicht brauchst, schaltest du aus.</li>
+    </ol>
+    <h3 class="klein">Was man noch bauen kann</h3>
+    <p>Diese Bausteine gibt es noch nicht. Es sind Ideen zum Weiterdenken.</p>
+    <ul class="ideen">
+      <li><b>Pflanzen giessen</b>Wer ist dran, und welche braucht heute Wasser?</li>
+      <li><b>Essensplan</b>Woche planen, Zutaten landen auf der Einkaufsliste.</li>
+      <li><b>Ämtliplan</b>Wer putzt, wer bringt den Müll raus? Gerecht verteilt, für Familie oder WG.</li>
+      <li><b>Deine Idee</b>Was nervt dich jede Woche?</li>
+    </ul>
+    <p><a class="more" href="clara.html#ideen">Alle Ideen ansehen&nbsp;→</a></p>
+  </section>
+
+  <section class="thema" id="elektronik">
+    <h2>Elektronik</h2>
+    <p class="lead">Kleine Geräte mit eigener Schaltung, eigenem Programm und eigenem Gehäuse.</p>
+    <div class="grid">
+    <article class="card">
+      <img src="bilder/wetterstation.jpg" alt="Wetterstation mit CO₂-Anzeige">
+      <div class="body">
+        <h3>Wetterstation</h3>
+        <p>Misst die Raumluft und zeigt, wann Lüften sinnvoll ist: CO₂, Luftschadstoffe (VOC), Temperatur, Feuchte, Luftdruck und Licht. Herzstück ist ein ESP32-S3, ein kleiner Mikrocontroller mit WLAN. Firmware, also das Programm auf dem Gerät, und Gehäuse sind selbst entwickelt.</p>
+        <a class="more" href="werkstatt.html#wetterstation">Vom Konzept zum Gerät&nbsp;→</a>
+        <a class="more" href="https://github.com/baumgartner-martin/wetterstation">Code und Druckdateien auf GitHub&nbsp;→</a>
+        <div class="tags"><span>ESP32</span><span>PlatformIO</span><span>OpenSCAD</span><span>PETG</span></div>
+      </div>
+    </article>
+    <article class="card">
+      <img src="bilder/stempeluhr.jpg" alt="Mini-Stempeluhr mit Spruch auf dem Display">
+      <div class="body">
+        <h3>Mini-Stempeluhr</h3>
+        <p>Arbeitszeit-Zähler im Look einer alten Stempeluhr: Karte rein heisst Kommen, Karte raus heisst Pause. Läuft mit Batterien, ohne Handy und Cloud. Auf Wunsch zeigt das Display Sprüche an.</p>
+        <a class="more" href="werkstatt.html#stempeluhr">Vom Konzept zum Gerät&nbsp;→</a>
+        <a class="more" href="https://github.com/baumgartner-martin/stempeluhr">Code und Druckdateien auf GitHub&nbsp;→</a>
+        <div class="tags"><span>ESP32-C3</span><span>OLED</span><span>RTC</span><span>Python-CAD</span></div>
+      </div>
+    </article>
+    </div>
+  </section>
+
+  <section class="thema" id="web">
+    <h2>Web-Projekte</h2>
+    <p class="lead">Ideen, die online gegangen sind. Eine läuft, eine ist abgeschlossen.</p>
+    <div class="grid">
+    <article class="card">
+      <img src="bilder/super_sunset_karte.jpg" alt="Logo von super sexy Sonnenuntergang vor einer untergehenden Sonne">
+      <div class="body">
+        <h3>super sexy Sonnenuntergang</h3>
+        <p>Lohnt es sich heute Abend? Die Web-App für Basel berechnet aus dem Wetter eine Note für den Sonnenuntergang, zeigt die besten Plätze auf einer Karte und sammelt Fotos der Community.</p>
+        <a class="more" href="https://super-sunset.com">super-sunset.com öffnen&nbsp;→</a>
+        <div class="tags"><span>Web-App</span><span>Supabase</span><span>Leaflet</span><span>Open-Meteo</span></div>
+      </div>
+    </article>
+    <article class="card">
+      <img src="bilder/tuktukfame_karte.jpg" alt="TukTukFame-Logo">
+      <div class="body">
+        <h3>TukTukFame</h3>
+        <p>Dein Foto auf einer Rikscha in Mumbai, als Online-Shop gebaut, mit einem Partner in Indien getestet. Keine Nachfrage, viel gelernt über Kampagnen und Online-Verkauf. Abgeschlossen.</p>
+        <a class="more" href="tuktukfame.html">Fallstudie&nbsp;→</a>
+        <div class="tags"><span>Shopify</span><span>Branding</span><span>Marketing</span><span>abgeschlossen</span></div>
+      </div>
+    </article>
+    </div>
+  </section>
+
+  <section class="thema" id="3d-druck">
+    <h2>3D-Druck</h2>
+    <p class="lead">Eigene Konstruktionen für Haus und Alltag.</p>
+    <div class="grid">
+    <article class="card">
+      <img src="bilder/3d_adventshaus.jpg" alt="Rendering Adventshaus im Teehaus-Stil">
+      <div class="body">
+        <h3>Adventshaus</h3>
+        <p>Ein Adventskalender im Teehaus-Stil mit Zahlen-Drehscheiben, so konstruiert, dass der Drucker keine Stützen braucht, die man danach abbrechen müsste.</p>
+        <a class="more" href="werkstatt.html#adventshaus">Adventshaus: Vom Konzept zum Teil&nbsp;→</a>
+        <p class="soon">Die Modelle folgen auf Printables, einer Plattform für 3D-Druckdateien.</p>
+        <div class="tags"><span>Qidi Plus4</span><span>PETG</span><span>OpenSCAD</span></div>
+      </div>
+    </article>
+    </div>
+  </section>
+
+  <section id="ueber-mich" class="about">
+    <h2>Über mich</h2>
+    <p>Ich bin Martin. Beruflich arbeite ich in der Pharmaindustrie in der technischen Compliance. Dort geht es darum, dass Anlagen, Systeme und Abläufe nachvollziehbar sind, Fehler früh auffallen und am Ende nachweisbar alles stimmt.</p>
+    <p>Privat baue ich gern Dinge selbst: Elektronik mit ESP32-Mikrocontrollern, Gehäuse und Alltagshelfer aus dem 3D-Drucker und kleine Software-Werkzeuge, die mir und dem Haushalt Arbeit abnehmen. Am liebsten konstruiere ich parametrisch: Die Abmessungen sind als Werte hinterlegt, so lässt sich ein Teil später leicht anpassen.</p>
+    <p>Beides hängt mehr zusammen, als man denkt: Was ich baue, teste ich gründlich, schreibe auf, wie es funktioniert, und teile es, damit andere es nachbauen oder verbessern können. Und auch Projekte, die nicht aufgehen, gehören dazu. Aus ihnen lernt man oft am meisten.</p>
+    <p>Fragen, Ideen oder Fotos von einem Nachbau? Schreib mir gern an <a href="mailto:kontakt@martin-baumgartner.com">kontakt@martin-baumgartner.com</a>.</p>
+    <p><a class="more" href="https://github.com/baumgartner-martin">Meine Projekte auf GitHub&nbsp;→</a></p>
+  </section>
+
+  <footer>
+    © 2026 Martin Baumgartner · <a href="mailto:kontakt@martin-baumgartner.com">Kontakt</a> · Alle Rechte vorbehalten: Texte, Bilder, Filme und Code dieser Website dürfen nur mit Erlaubnis verwendet werden. Für verlinkte Projekte auf GitHub gelten die Angaben im jeweiligen Repository. · Keine Cookies, kein Tracking. Der Hoster (GitHub Pages, USA) speichert technisch notwendige Server-Protokolle, darunter die IP-Adresse.
+  </footer>
+</main>
+<script src="film_kern.js?v=7"></script>
+<script src="film.js?v=7"></script>
+<script src="film_clara.js?v=7"></script>
+</body>
+</html>

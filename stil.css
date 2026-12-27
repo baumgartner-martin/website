@@ -1,0 +1,99 @@
+/* Gemeinsamer Look aller Seiten (wie der Film). Farben hier ändern, wirkt überall. */
+:root { color-scheme:dark; --bg:#0a0b0e; --card:#15161a; --text:#f4f1ea; --muted:#a5a29b; --accent:#ffb45e; --warm:#ffb45e; --line:#2a2b31; }
+html { scroll-behavior:smooth; }
+body { background:var(--bg); color:var(--text); -webkit-font-smoothing:antialiased; }
+header h1, article.cs h1, h2 { text-wrap:balance; overflow-wrap:break-word; }
+a { color:var(--accent); }
+:focus-visible { outline:2px solid var(--accent); outline-offset:3px; border-radius:4px; }
+header h1, article.cs h1 { font-size:clamp(2.3rem,6.4vw,4.2rem); font-weight:750; line-height:1.04; letter-spacing:-.035em; margin:0 0 14px; }
+h2 { font-size:clamp(1.45rem,2.8vw,2rem); font-weight:750; letter-spacing:-.025em; line-height:1.15; margin:64px 0 18px; }
+.card { border-radius:18px; transition:border-color .2s, transform .2s; }
+.card:hover { border-color:#6b5434; transform:translateY(-2px); }
+.card h3 { font-size:1.25rem; letter-spacing:-.015em; }
+.card img, article.cs > img { filter:brightness(.88) saturate(.95); }
+article.cs h1 { margin-top:20px; }
+article.cs .phones img { border-color:#3a3a40; box-shadow:0 6px 24px rgba(0,0,0,.45); }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior:auto; } .card { transition:none; } .card:hover { transform:none; } }
+
+/* Film */
+.film { position:relative; height:100vh; height:100svh; overflow:hidden; background:var(--bg); }
+.film.start { height:88vh; height:88svh; }
+.film canvas { position:absolute; inset:0; width:100%; height:100%; display:block; }
+.film .back, .film .menu { position:absolute; top:16px; left:20px; z-index:3; font-size:.9rem; font-weight:600; }
+.film .back, .film .menu a { text-decoration:none; color:var(--text); opacity:.75; }
+.film .menu { display:flex; gap:20px; }
+.film .back:hover, .film .menu a:hover { opacity:1; }
+.film .bar { position:absolute; left:20px; right:20px; bottom:16px; z-index:3; display:flex; align-items:center; gap:12px; }
+.film .bar button { background:rgba(255,255,255,.1); color:var(--text); border:0; border-radius:99px; min-height:40px; padding:0 16px; font:600 .9rem system-ui,-apple-system,sans-serif; cursor:pointer; }
+.film .bar button:hover { background:rgba(255,255,255,.2); }
+.film .track { flex:1; height:3px; border-radius:2px; background:rgba(255,255,255,.14); overflow:hidden; }
+.film .track i { display:block; height:100%; background:var(--warm); transform-origin:0 50%; transform:scaleX(0); }
+.film .end { position:absolute; inset:0; z-index:2; display:flex; flex-direction:column; align-items:center; justify-content:center; text-align:center; padding:24px 24px 80px; visibility:hidden; opacity:0; transition:opacity .8s; }
+.film .end.on { visibility:visible; opacity:1; }
+.film .end h1, .film .end h2 { font-size:clamp(2.5rem,8vw,5.6rem); line-height:1.02; letter-spacing:-.04em; margin:0 0 18px; }
+.film .end p { margin:0 0 30px; color:var(--muted); font-size:clamp(1.05rem,2vw,1.35rem); max-width:520px; text-wrap:balance; }
+.btns { display:flex; flex-wrap:wrap; gap:12px; justify-content:center; }
+.btns .btn { padding:13px 22px; border-radius:99px; font-weight:650; text-decoration:none; background:var(--warm); color:#1b1204; }
+.btns .btn.alt { background:rgba(255,255,255,.1); color:var(--text); }
+@media (max-height:480px) and (orientation:landscape) { .film.start { height:100svh; } .film .end { padding:16px 24px 64px; } .film .end h1, .film .end h2 { font-size:2.4rem; margin-bottom:10px; } .film .end p { margin-bottom:18px; font-size:1rem; } }
+
+/* Themenblöcke auf der Startseite */
+.thema { margin-top:88px; scroll-margin-top:24px; }
+.thema > h2 { margin:0 0 12px; font-size:clamp(1.8rem,4vw,2.7rem); letter-spacing:-.03em; line-height:1.08; }
+.thema > p.lead { max-width:640px; margin:0 0 26px; color:var(--muted); font-size:1.08rem; }
+.thema h3.klein { margin:44px 0 6px; font-size:1.25rem; letter-spacing:-.015em; }
+.thema h3.klein + p { max-width:640px; margin:0 0 18px; color:var(--muted); }
+
+/* Clara Home */
+.handys { display:flex; gap:18px; overflow-x:auto; scroll-snap-type:x mandatory; padding:4px 0 14px; }
+.handys figure { flex:0 0 min(62vw,216px); margin:0; scroll-snap-align:start; }
+.handys img { width:100%; height:auto; display:block; border-radius:24px; border:1px solid #3a3a40; }
+.handys figcaption { margin-top:10px; font-size:.92rem; color:var(--muted); line-height:1.4; }
+.handys figcaption b { display:block; color:var(--text); font-size:1rem; }
+ol.schritte { list-style:none; counter-reset:s; margin:0; padding:0; display:grid; grid-template-columns:repeat(auto-fit,minmax(230px,1fr)); gap:22px; }
+ol.schritte li { counter-increment:s; border-top:2px solid var(--accent); padding-top:14px; color:var(--muted); }
+ol.schritte b { display:block; color:var(--text); font-size:1.1rem; margin-bottom:4px; }
+ol.schritte b::before { content:counter(s) ". "; color:var(--accent); }
+ul.ideen { list-style:none; margin:0; padding:0; display:grid; grid-template-columns:repeat(auto-fill,minmax(210px,1fr)); gap:12px; }
+ul.ideen li { background:var(--card); border:1px dashed #4a4b54; border-radius:14px; padding:14px 16px; color:var(--muted); font-size:.95rem; line-height:1.4; }
+ul.ideen b { display:block; color:var(--text); font-size:1rem; }
+.thema .btns, article.cs .btns { justify-content:flex-start; margin-top:28px; }
+
+/* Kleiner Film in einem Abschnitt (Clara Home) */
+.film.klein { height:auto; aspect-ratio:16/9; border-radius:20px; border:1px solid var(--line); margin:0 0 34px; }
+.film.klein .end { align-items:flex-start; text-align:left; padding:0 5% 40px 54%; }
+.film.klein .end h2 { font-size:clamp(1.7rem,4.6vw,3.2rem); margin-bottom:12px; }
+.film.klein .end p { font-size:clamp(.95rem,1.7vw,1.2rem); margin-bottom:20px; }
+.film.klein .btns { margin-top:0; }
+@media (max-width:640px) and (orientation:portrait) { .film.klein { aspect-ratio:auto; height:78vh; height:78svh; margin-left:-20px; margin-right:-20px; border-radius:0; border-width:1px 0; } }
+.film.klein.hoch .end { justify-content:flex-end; align-items:center; text-align:center; padding:0 24px 92px; }
+.film.klein.hoch .btns { justify-content:center; }
+.film .menu a { white-space:nowrap; }
+@media (max-width:480px) { .film .menu { left:14px; right:14px; gap:6px; justify-content:space-between; font-size:.8rem; } }
+
+/* Einstieg der Startseite: zuerst sagen, worum es geht */
+nav.kopf { display:flex; gap:22px; margin:-24px 0 56px; font-size:.9rem; font-weight:600; }
+nav.kopf a { color:var(--text); opacity:.75; text-decoration:none; white-space:nowrap; }
+nav.kopf a:hover { opacity:1; }
+header.einstieg p.intro { max-width:660px; margin:0 0 30px; font-size:1.15rem; }
+header.einstieg p.wahl { margin:0 0 12px; font-weight:650; }
+ul.themen { list-style:none; margin:0; padding:0; display:grid; grid-template-columns:repeat(3,1fr); gap:12px; }
+ul.themen a { display:block; height:100%; background:var(--card); border:1px solid var(--line); border-radius:14px; padding:13px 16px; color:var(--muted); font-size:.92rem; line-height:1.35; text-decoration:none; }
+ul.themen a:hover { border-color:#6b5434; }
+ul.themen b { display:block; color:var(--accent); font-size:1.05rem; }
+@media (max-width:640px) { nav.kopf { justify-content:space-between; gap:6px; font-size:.82rem; margin:-28px 0 34px; } header.einstieg p.intro { font-size:1.05rem; margin-bottom:22px; } ul.themen { grid-template-columns:1fr 1fr; gap:10px; } ul.themen a { padding:11px 13px; font-size:.85rem; } ul.themen b { font-size:1rem; } }
+
+/* Film im Abschnitt Selbst hosten */
+.film.mittel { height:auto; aspect-ratio:16/9; border-radius:20px; border:1px solid var(--line); margin:0 0 34px; }
+.film.mittel .end { padding:16% 24px 64px; }
+.film.mittel .end h2 { font-size:clamp(1.8rem,5vw,3.2rem); margin-bottom:12px; }
+.film.mittel .end p { font-size:clamp(.95rem,1.8vw,1.2rem); margin-bottom:20px; }
+.film.mittel .btns { margin-top:0; justify-content:center; }
+@media (max-width:640px) and (orientation:portrait) { .film.mittel { aspect-ratio:auto; height:90vh; height:90svh; margin-left:-20px; margin-right:-20px; border-radius:0; border-width:1px 0; } }
+/* Hochformat: Schlusstext unter das Regalbrett, nicht darauf */
+#film.hoch .end { justify-content:flex-start; padding:0 24px 80px; top:34%; }
+/* Kacheln für Vorhandenes: durchgezogener Rand (gestrichelt = Idee) */
+ul.ideen.fest li { border-style:solid; border-color:var(--line); }
+.thema .btns.oben { margin:0 0 30px; }
+.thema a.more { color:var(--accent); font-weight:600; text-decoration:none; }
+.thema p.demo { margin:10px 0 0; color:var(--muted); font-size:.85rem; }

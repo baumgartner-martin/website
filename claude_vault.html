@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Claude Code und Wissens-Vault · Konzept · Martin Baumgartner</title>
+<meta name="description" content="Wie ich mit Claude Code und einem Obsidian-Vault auf dem eigenen Server arbeite: Aufbau, Regeln, Logs und Sicherheit. Als Anregung.">
+<style>
+  :root { --bg:#f6f5f2; --card:#fff; --text:#1d1d1f; --muted:#6b6b70; --accent:#1f5f8b; --line:#e3e1dc; }
+  @media (prefers-color-scheme: dark) { :root { --bg:#141416; --card:#1e1e21; --text:#ececee; --muted:#a0a0a8; --accent:#7fb6dd; --line:#2c2c30; } }
+  * { box-sizing:border-box; }
+  body { margin:0; font:17px/1.55 system-ui,-apple-system,"Segoe UI",sans-serif; background:var(--bg); color:var(--text); }
+  main { max-width:960px; margin:0 auto; padding:48px 20px 64px; }
+  header h1 { font-size:2.2rem; margin:0 0 4px; letter-spacing:-.02em; }
+  header p.sub { margin:0 0 16px; color:var(--muted); font-size:1.05rem; }
+  header p.intro { max-width:640px; }
+  nav.links a { margin-right:18px; color:var(--accent); text-decoration:none; font-weight:600; }
+  h2 { margin:48px 0 16px; font-size:1.3rem; }
+  .grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(280px,1fr)); gap:20px; }
+  .card { background:var(--card); border:1px solid var(--line); border-radius:14px; overflow:hidden; display:flex; flex-direction:column; }
+  .card img, .card .ph { width:100%; aspect-ratio:16/10; object-fit:cover; background:var(--line); display:block; }
+  .card .ph { display:flex; align-items:center; justify-content:center; color:var(--muted); font-size:.9rem; }
+  .card .body { padding:16px 18px 18px; display:flex; flex-direction:column; gap:8px; flex:1; }
+  .card h3 { margin:0; font-size:1.1rem; }
+  .card p { margin:0; color:var(--muted); font-size:.95rem; }
+  .tags { display:flex; flex-wrap:wrap; gap:6px; margin-top:auto; padding-top:6px; }
+  .tags span { font-size:.75rem; border:1px solid var(--line); border-radius:99px; padding:2px 9px; color:var(--muted); }
+  .card p.soon { font-size:.85rem; font-style:italic; }
+  .card a.more { color:var(--accent); font-weight:600; text-decoration:none; font-size:.95rem; }
+  footer { margin-top:64px; padding-top:20px; border-top:1px solid var(--line); color:var(--muted); font-size:.85rem; }
+  footer a { color:inherit; }
+  article.cs { max-width:720px; }
+  article.cs img { max-width:100%; border-radius:12px; margin:8px 0 16px; }
+  article.cs img[alt="Reel-Endcard"] { max-width:280px; }
+  a.back { color:var(--accent); text-decoration:none; font-weight:600; }
+  .phones { display:flex; gap:16px; overflow-x:auto; padding:8px 2px 16px; scroll-snap-type:x mandatory; }
+  .phones figure { margin:0; flex:0 0 230px; scroll-snap-align:start; }
+  article.cs .phones img { width:230px; border-radius:22px; border:1px solid var(--line); margin:0; }
+  .phones figcaption { font-size:.85rem; color:var(--muted); margin-top:6px; }
+  p.note { font-size:.85rem; color:var(--muted); font-style:italic; }
+  a { color:var(--accent); }
+  @media (prefers-color-scheme: dark) {
+    :root { --line:#34343a; }
+    .card img, article.cs > img { filter:brightness(.85) saturate(.9); }
+    article.cs .phones img { border-color:#3a3a40; box-shadow:0 6px 24px rgba(0,0,0,.45); }
+  }
+  .arch { background:var(--card); border:1px solid var(--line); border-radius:14px; padding:18px; margin:16px 0 8px; }
+  .arch svg { width:100%; max-width:440px; height:auto; display:block; margin:0 auto; }
+  .arch text { font:13px system-ui,-apple-system,sans-serif; fill:var(--text); }
+  .arch text.m { fill:var(--muted); font-size:11px; }
+  .arch .box { fill:var(--bg); stroke:var(--line); stroke-width:1.5; }
+  .arch .hl { fill:none; stroke:var(--accent); stroke-width:1.5; stroke-dasharray:5 4; }
+  .arch .ln { stroke:var(--muted); stroke-width:1.3; fill:none; }
+  table.svc { width:100%; border-collapse:collapse; font-size:.95rem; margin:8px 0 16px; }
+  table.svc td { border-top:1px solid var(--line); padding:8px 6px; vertical-align:top; }
+  table.svc td:first-child { font-weight:600; white-space:nowrap; }
+  .wide { overflow-x:auto; margin:8px 0 16px; border:1px solid var(--line); border-radius:12px; width:min(920px, calc(100vw - 40px)); }
+  .wide img { display:block; width:100%; margin:0 !important; border-radius:0 !important; max-width:none !important; }
+  @media (max-width:760px) { .wide img { min-width:760px; } }
+  .arch .accent { fill:var(--bg); stroke:var(--accent); stroke-width:1.8; }
+  pre.rules { background:var(--card); border:1px solid var(--line); border-radius:12px; padding:14px 16px; font-size:.85rem; white-space:pre-wrap; overflow-x:auto; }
+</style>
+<link rel="stylesheet" href="stil.css">
+</head>
+<body>
+<main>
+<a class="back" href="index.html#projekte">← Alle Projekte</a>
+<article class="cs">
+<h1>Claude Code und mein Wissens-Vault</h1>
+<p><strong>Was:</strong> ein KI-Assistent, der direkt in meinen Notizen arbeitet · <strong>Wo:</strong> auf meinem <a href="homeserver.html">Homeserver</a> · <strong>Seit:</strong> Herbst 2026</p>
+<p>Alle meine Projekte, Notizen und Anleitungen liegen als Markdown-Dateien in einem Obsidian-Vault. Claude Code läuft auf dem Server und arbeitet direkt in diesen Dateien: Es liest, plant, schreibt Code, rechnet CAD-Modelle und führt Protokoll. Ich steuere das meistens vom Handy aus. Hier beschreibe ich, wie das aufgebaut ist und was sich bewährt hat.</p>
+<div class="arch" aria-label="Schema: iPhone und MacBook verbinden sich über Tailscale mit Claude Code auf dem Homeserver; Claude Code arbeitet nur im Wissens-Vault mit CLAUDE.md, Projektordnern mit Log, Ressourcen und Befehlen"><svg viewBox="0 0 360 560" role="img"><rect class="box" x="10" y="10" width="165" height="48" rx="8"/><text x="92.5" y="31" text-anchor="middle">iPhone</text><text x="92.5" y="48" text-anchor="middle" class="m">Claude-App, Obsidian</text><rect class="box" x="185" y="10" width="165" height="48" rx="8"/><text x="267.5" y="31" text-anchor="middle">MacBook</text><text x="267.5" y="48" text-anchor="middle" class="m">Terminal, Obsidian</text><path class="ln" d="M92 58 V92 M268 58 V92"/><text x="180" y="82" text-anchor="middle" class="m">über Tailscale</text><rect class="hl" x="10" y="92" width="340" height="300" rx="14"/><text x="180" y="116" text-anchor="middle" font-weight="600">Homeserver</text><rect class="accent" x="24" y="128" width="312" height="48" rx="8"/><text x="180.0" y="149" text-anchor="middle">Claude Code</text><text x="180.0" y="166" text-anchor="middle" class="m">eigener Benutzer, nur Zugriff auf den Vault</text><path class="ln" d="M180 176 V196"/><rect class="box" x="24" y="196" width="312" height="182" rx="10"/><text x="180" y="218" text-anchor="middle" font-weight="600">Wissens-Vault (Markdown)</text><rect class="box" x="36" y="230" width="140" height="48" rx="8"/><text x="106.0" y="251" text-anchor="middle">CLAUDE.md</text><text x="106.0" y="268" text-anchor="middle" class="m">Arbeitsregeln</text><rect class="box" x="184" y="230" width="140" height="48" rx="8"/><text x="254.0" y="251" text-anchor="middle">Projekte/</text><text x="254.0" y="268" text-anchor="middle" class="m">je Ordner + Log.md</text><rect class="box" x="36" y="286" width="140" height="48" rx="8"/><text x="106.0" y="307" text-anchor="middle">Ressourcen/</text><text x="106.0" y="324" text-anchor="middle" class="m">Doku, Datenblätter</text><rect class="box" x="184" y="286" width="140" height="48" rx="8"/><text x="254.0" y="307" text-anchor="middle">Befehle</text><text x="254.0" y="324" text-anchor="middle" class="m">wiederkehrende Abläufe</text><text x="180" y="358" text-anchor="middle" class="m">private Bereiche: nur auf ausdrücklichen Wunsch</text><path class="ln" d="M180 392 V420"/><rect class="box" x="10" y="420" width="340" height="130" rx="12"/><text x="180" y="444" text-anchor="middle" font-weight="600">Was daraus entsteht</text><text x="180" y="470" text-anchor="middle">Firmware, CAD-Modelle, Apps, Doku</text><text x="180" y="494" text-anchor="middle">diese Website</text><text x="180" y="522" text-anchor="middle" class="m">Nextcloud synchronisiert den Vault auf alle Geräte</text></svg></div>
+<p class="note">Vereinfachtes Schema.</p>
+<h2>Der Aufbau</h2>
+<ul>
+<li><strong>Ein Vault für alles.</strong> Obsidian als Oberfläche, Nextcloud synchronisiert die Dateien auf Mac, iPhone und Server. Es gibt keine Datenbank und kein spezielles Format, nur Ordner und Textdateien.</li>
+<li><strong>Claude Code direkt auf dem Server.</strong> Es läuft dort, wo die Dateien liegen, und kann Werkzeuge wie Python, PlatformIO oder einen Browser für Screenshots selbst benutzen.</li>
+<li><strong>Vom Handy aus steuerbar.</strong> Über Remote Control erscheint der Server als Gerät in der Claude-App. Ich beschreibe unterwegs, was ich will, und sehe zu, wie es entsteht. Am Mac geht dasselbe per SSH im Terminal.</li>
+<li><strong>Läuft immer.</strong> Ein Systemdienst startet die Sitzung nach jedem Neustart von selbst.</li>
+</ul>
+<h2>Die Ordnung im Vault</h2>
+<ul>
+<li><strong>Ein Ordner pro Projekt</strong>, darin immer eine <code>Log.md</code>: Datum, was gemacht wurde, was offen ist, nächste Schritte. Jede neue Sitzung liest zuerst das Log und weiss sofort, wo wir stehen.</li>
+<li><strong>Ressourcen getrennt von Projekten.</strong> Anleitungen, Datenblätter und die Doku zum Server liegen an einem festen Ort und werden von allen Projekten genutzt.</li>
+<li><strong>Eine Kurzreferenz zum Setup.</strong> Eine Seite mit höchstens 80 Zeilen fasst Geräte, Dienste und Regeln zusammen. Sie ist der Einstieg für jede Sitzung, die etwas am Server betrifft.</li>
+<li><strong>Änderungsprotokolle.</strong> Jede Änderung am Server bekommt eine eigene Datei mit Datum. Wer später fragt „warum ist das so?“, findet die Antwort.</li>
+</ul>
+<h2>Die Spielregeln (CLAUDE.md)</h2>
+<p>Im Vault liegt eine kurze Datei mit Regeln, die Claude bei jeder Sitzung liest. Bei mir sieht der Kern ungefähr so aus:</p>
+<pre class="rules">Arbeitsbereich ist nur dieser Vault, nichts ausserhalb.
+Private Ordner nur lesen, wenn ich es ausdrücklich verlange.
+Jedes Projekt hat eine Log.md, sie wird vor Ende jeder Sitzung aktualisiert.
+Keine Dateien löschen ohne Rückfrage, umbenennen nur mit Hinweis im Log.
+Neue Dateien mit Unterstrichen statt Leerzeichen.</pre>
+<p>Dazu kommt ein kleines Gedächtnis für Vorlieben, die sich nicht aus den Dateien ergeben, zum Beispiel „kurze Antworten, Details ins Log“ oder „Test-Screenshots nicht in den Vault“.</p>
+<h2>Sicherheit</h2>
+<ul>
+<li><strong>Eigener Benutzer ohne Admin-Rechte.</strong> Claude Code läuft unter einem Konto, das nur den Vault sieht. Kein sudo, kein Docker, keine Daten anderer Dienste.</li>
+<li><strong>Admin-Arbeit mache ich selbst.</strong> Muss etwas am Server geändert werden, schlägt Claude die Befehle vor und ich führe sie aus. Danach wird dokumentiert, was ich zurückgemeldet habe.</li>
+<li><strong>Keine Passwörter im Vault.</strong> In der Doku stehen nur Namen und Speicherorte von Zugangsdaten, nie die Werte.</li>
+<li><strong>Belegt oder nur gesagt?</strong> In der Server-Doku wird markiert, ob Claude etwas selbst geprüft hat oder ob es nur meine Angabe ist. So sieht man später, worauf man sich verlassen kann.</li>
+</ul>
+<h2>Was sich bewährt hat</h2>
+<ul>
+<li><strong>Logs schlagen Gedächtnis.</strong> Ein gutes Log macht jede neue Sitzung sofort arbeitsfähig, auch nach Wochen Pause.</li>
+<li><strong>Wiederkehrendes als Befehl.</strong> Abläufe, die ich regelmässig brauche, zum Beispiel Belege einsortieren und in eine Liste eintragen, sind als eigene Befehle hinterlegt und laufen jedes Mal gleich.</li>
+<li><strong>Vor grossen Änderungen sichern.</strong> Vor einem Umbau legt Claude eine datierte Kopie der betroffenen Dateien an.</li>
+<li><strong>Prüfen statt glauben.</strong> Nach jeder Änderung wird nachgesehen, ob sie wirklich wirkt: Test laufen lassen, Seite im Browser öffnen, Wert abfragen.</li>
+<li><strong>Kurze Regeln.</strong> Wenige klare Regeln wirken besser als lange Handbücher.</li>
+</ul>
+<h2>Was so entstanden ist</h2>
+<p>Die Firmware der <a href="werkstatt.html#wetterstation">Wetterstation</a>, die CAD-Modelle der <a href="werkstatt.html#stempeluhr">Stempeluhr</a> und des <a href="werkstatt.html#adventshaus">Adventshauses</a>, die App <a href="clara.html">Clara Home</a> mit ihren Tests und auch diese Website: Texte, Bilder, Renderings und der Upload auf den Webspace. Die Ideen, Entscheidungen und das Testen in der echten Welt bleiben bei mir.</p>
+</article>
+<footer>© 2026 Martin Baumgartner · <a href="mailto:kontakt@martin-baumgartner.com">Kontakt</a> · Alle Rechte vorbehalten: Texte, Bilder, Filme und Code dieser Website dürfen nur mit Erlaubnis verwendet werden. Für verlinkte Projekte auf GitHub gelten die Angaben im jeweiligen Repository. · Keine Cookies, kein Tracking. Der Hoster (GitHub Pages, USA) speichert technisch notwendige Server-Protokolle, darunter die IP-Adresse.</footer>
+</main>
+</body>
+</html>
