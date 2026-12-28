@@ -97,3 +97,12 @@ ul.ideen.fest li { border-style:solid; border-color:var(--line); }
 .thema .btns.oben { margin:0 0 30px; }
 .thema a.more { color:var(--accent); font-weight:600; text-decoration:none; }
 .thema p.demo { margin:10px 0 0; color:var(--muted); font-size:.85rem; }
+
+/* Tippflächen: mindestens rund 44 px hoch, ohne das Aussehen zu verschieben */
+nav.kopf a, a.back, .film .menu a, .top a { display:inline-block; padding:12px 0; margin:-12px 0; }
+a.more { display:inline-block; padding:10px 0; margin:-4px 0; }
+footer a { padding:14px 8px; margin:0 -8px; }
+details { padding:2px 0; }
+details summary { padding:10px 0; }
+details p { margin:0 0 12px; }
+.film .bar button { min-height:44px; }

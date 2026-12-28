@@ -5,6 +5,16 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Homeserver · Konzept · Martin Baumgartner</title>
 <meta name="description" content="Wie mein Homeserver aufgebaut ist: Mini-PC, Docker, VPN statt offener Ports, Backups. Als Inspiration zum Selbsthosten.">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="bilder/symbol_180.png">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Martin Baumgartner">
+<meta property="og:locale" content="de_CH">
+<meta property="og:title" content="Homeserver · Konzept">
+<meta property="og:description" content="Wie mein Homeserver aufgebaut ist: Mini-PC, Docker, VPN statt offener Ports, Backups. Als Inspiration zum Selbsthosten.">
+<meta property="og:url" content="https://martin-baumgartner.com/homeserver.html">
+<meta property="og:image" content="https://martin-baumgartner.com/bilder/selbsthosten_karte.jpg">
+<meta name="twitter:card" content="summary_large_image">
 <style>
   :root { --bg:#f6f5f2; --card:#fff; --text:#1d1d1f; --muted:#6b6b70; --accent:#1f5f8b; --line:#e3e1dc; }
   @media (prefers-color-scheme: dark) { :root { --bg:#141416; --card:#1e1e21; --text:#ececee; --muted:#a0a0a8; --accent:#7fb6dd; --line:#2c2c30; } }
@@ -58,7 +68,7 @@
   .wide img { display:block; width:100%; margin:0 !important; border-radius:0 !important; max-width:none !important; }
   @media (max-width:760px) { .wide img { min-width:760px; } }
 </style>
-<link rel="stylesheet" href="stil.css">
+<link rel="stylesheet" href="stil.css?v=8">
 </head>
 <body>
 <main>
@@ -120,11 +130,12 @@
 </table>
 <p>Eine eigene Grafikkarte braucht es nicht. Vor dem Kauf prüfen: Netzteil dabei, SSD eingebaut, kein BIOS-Passwort gesetzt.</p>
 <h2>Wenn du anfangen willst</h2>
+<p>Was es bringt und was es an Aufwand braucht, steht auf der Seite <a href="warum_selbsthosten.html">Warum selbst hosten?</a></p>
 <ol>
 <li>Gebrauchten Mini-PC besorgen (<a href="#hardware">Empfehlung oben</a>), Ubuntu LTS und Docker installieren.</li>
 <li>Tailscale einrichten. Dann musst du nie einen Port im Router öffnen.</li>
-<li>Mit <em>einem</em> Dienst starten, den du täglich brauchst (bei vielen: Fotos mit Immich).</li>
-<li>Backup einrichten <em>und testen</em>, bevor echte Daten drauf landen.</li>
+<li>Backup einrichten <em>und testen</em>: ein paar Testdateien sichern, löschen und zurückspielen.</li>
+<li>Erst dann mit <em>einem</em> Dienst und echten Daten starten. Am besten mit dem, den du täglich brauchst (bei vielen: Fotos mit Immich).</li>
 </ol>
 </article>
 <footer>© 2026 Martin Baumgartner · <a href="mailto:kontakt@martin-baumgartner.com">Kontakt</a> · Alle Rechte vorbehalten: Texte, Bilder, Filme und Code dieser Website dürfen nur mit Erlaubnis verwendet werden. Für verlinkte Projekte auf GitHub gelten die Angaben im jeweiligen Repository. · Keine Cookies, kein Tracking. Der Hoster (GitHub Pages, USA) speichert technisch notwendige Server-Protokolle, darunter die IP-Adresse.</footer>

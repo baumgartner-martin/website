@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Warum selbst hosten? · Martin Baumgartner</title>
+<meta name="description" content="Was Selbsthosten bringt, was es kostet und wie du in vier Stufen hinkommst. Ehrlich, ohne Fachchinesisch.">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="bilder/symbol_180.png">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Martin Baumgartner">
+<meta property="og:locale" content="de_CH">
+<meta property="og:title" content="Warum selbst hosten?">
+<meta property="og:description" content="Was Selbsthosten bringt, was es kostet und wie du in vier Stufen hinkommst. Ehrlich, ohne Fachchinesisch.">
+<meta property="og:url" content="https://martin-baumgartner.com/warum_selbsthosten.html">
+<meta property="og:image" content="https://martin-baumgartner.com/bilder/selbsthosten_karte.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<style>
+  :root { --bg:#f6f5f2; --card:#fff; --text:#1d1d1f; --muted:#6b6b70; --accent:#1f5f8b; --line:#e3e1dc; }
+  @media (prefers-color-scheme: dark) { :root { --bg:#141416; --card:#1e1e21; --text:#ececee; --muted:#a0a0a8; --accent:#7fb6dd; --line:#2c2c30; } }
+  * { box-sizing:border-box; }
+  body { margin:0; font:17px/1.55 system-ui,-apple-system,"Segoe UI",sans-serif; background:var(--bg); color:var(--text); }
+  main { max-width:960px; margin:0 auto; padding:48px 20px 64px; }
+  header h1 { font-size:2.2rem; margin:0 0 4px; letter-spacing:-.02em; }
+  header p.sub { margin:0 0 16px; color:var(--muted); font-size:1.05rem; }
+  header p.intro { max-width:640px; }
+  nav.links a { margin-right:18px; color:var(--accent); text-decoration:none; font-weight:600; }
+  h2 { margin:48px 0 16px; font-size:1.3rem; }
+  .grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(280px,1fr)); gap:20px; }
+  .card { background:var(--card); border:1px solid var(--line); border-radius:14px; overflow:hidden; display:flex; flex-direction:column; }
+  .card img, .card .ph { width:100%; aspect-ratio:16/10; object-fit:cover; background:var(--line); display:block; }
+  .card .ph { display:flex; align-items:center; justify-content:center; color:var(--muted); font-size:.9rem; }
+  .card .body { padding:16px 18px 18px; display:flex; flex-direction:column; gap:8px; flex:1; }
+  .card h3 { margin:0; font-size:1.1rem; }
+  .card p { margin:0; color:var(--muted); font-size:.95rem; }
+  .tags { display:flex; flex-wrap:wrap; gap:6px; margin-top:auto; padding-top:6px; }
+  .tags span { font-size:.75rem; border:1px solid var(--line); border-radius:99px; padding:2px 9px; color:var(--muted); }
+  .card p.soon { font-size:.85rem; font-style:italic; }
+  .card a.more { color:var(--accent); font-weight:600; text-decoration:none; font-size:.95rem; }
+  footer { margin-top:64px; padding-top:20px; border-top:1px solid var(--line); color:var(--muted); font-size:.85rem; }
+  footer a { color:inherit; }
+  article.cs { max-width:720px; }
+  article.cs img { max-width:100%; border-radius:12px; margin:8px 0 16px; }
+  article.cs img[alt="Reel-Endcard"] { max-width:280px; }
+  a.back { color:var(--accent); text-decoration:none; font-weight:600; }
+  .phones { display:flex; gap:16px; overflow-x:auto; padding:8px 2px 16px; scroll-snap-type:x mandatory; }
+  .phones figure { margin:0; flex:0 0 230px; scroll-snap-align:start; }
+  article.cs .phones img { width:230px; border-radius:22px; border:1px solid var(--line); margin:0; }
+  .phones figcaption { font-size:.85rem; color:var(--muted); margin-top:6px; }
+  p.note { font-size:.85rem; color:var(--muted); font-style:italic; }
+  a { color:var(--accent); }
+  @media (prefers-color-scheme: dark) {
+    :root { --line:#34343a; }
+    .card img, article.cs > img { filter:brightness(.85) saturate(.9); }
+    article.cs .phones img { border-color:#3a3a40; box-shadow:0 6px 24px rgba(0,0,0,.45); }
+  }
+  .arch { background:var(--card); border:1px solid var(--line); border-radius:14px; padding:18px; margin:16px 0 8px; }
+  .arch svg { width:100%; max-width:440px; height:auto; display:block; margin:0 auto; }
+  .arch text { font:13px system-ui,-apple-system,sans-serif; fill:var(--text); }
+  .arch text.m { fill:var(--muted); font-size:11px; }
+  .arch .box { fill:var(--bg); stroke:var(--line); stroke-width:1.5; }
+  .arch .hl { fill:none; stroke:var(--accent); stroke-width:1.5; stroke-dasharray:5 4; }
+  .arch .ln { stroke:var(--muted); stroke-width:1.3; fill:none; }
+  table.svc { width:100%; border-collapse:collapse; font-size:.95rem; margin:8px 0 16px; }
+  table.svc td { border-top:1px solid var(--line); padding:8px 6px; vertical-align:top; }
+  table.svc td:first-child { font-weight:600; white-space:nowrap; }
+  .wide { overflow-x:auto; margin:8px 0 16px; border:1px solid var(--line); border-radius:12px; width:min(920px, calc(100vw - 40px)); }
+  .wide img { display:block; width:100%; margin:0 !important; border-radius:0 !important; max-width:none !important; }
+  @media (max-width:760px) { .wide img { min-width:760px; } }
+  .steps { counter-reset:s; list-style:none; padding:0; display:grid; gap:14px; }
+  .steps li { background:var(--card); border:1px solid var(--line); border-radius:14px; padding:16px 18px 16px 62px; position:relative; }
+  .steps li::before { counter-increment:s; content:counter(s); position:absolute; left:18px; top:16px; width:30px; height:30px; border-radius:99px; background:var(--accent); color:var(--bg); font-weight:700; display:flex; align-items:center; justify-content:center; }
+  .steps b { display:block; }
+  .steps span { color:var(--muted); font-size:.95rem; }
+  details { border-top:1px solid var(--line); padding:12px 0; }
+  details summary { font-weight:600; cursor:pointer; }
+  details p { margin:8px 0 0; color:var(--muted); }
+</style>
+<link rel="stylesheet" href="stil.css?v=8">
+</head>
+<body>
+<main>
+<a class="back" href="index.html#projekte">← Alle Projekte</a>
+<article class="cs">
+<h1>Warum selbst hosten?</h1>
+<p>Selbsthosten heisst: Fotos, Dateien, Kalender und Dokumente liegen auf einem kleinen Computer bei dir zu Hause statt bei einem grossen Anbieter. Klingt nach Technik für Profis. Ist es heute nicht mehr.</p>
+<p>Hier steht, was es bringt, was es kostet und wie du in vier Stufen hinkommst. Wie es bei mir konkret aussieht, zeigt die Seite <a href="homeserver.html">Mein Homeserver</a>.</p>
+
+<h2>Was es bringt</h2>
+<table class="svc">
+<tr><td>Deine Daten</td><td>Deine Fotos und Dokumente liegen bei dir. Kein Anbieter wertet sie aus, ändert die Bedingungen oder dreht den Preis hoch.</td></tr>
+<tr><td>Weniger Abos</td><td>Cloud-Speicher, Fotodienst, Dokumentenablage: Ein Teil davon fällt weg. Ein gebrauchter Mini-PC kostet nur einmal Geld, und je nach Abo hat er sich nach ein paar Jahren bezahlt gemacht.</td></tr>
+<tr><td>Kein Speicher voll</td><td>Eine grosse Festplatte kostet einmal Geld, nicht jeden Monat.</td></tr>
+<tr><td>Weniger Werbung</td><td>Ein Werbefilter fürs ganze Heimnetz wirkt auf jedem Gerät, auch auf dem Fernseher.</td></tr>
+<tr><td>Eigene Werkzeuge</td><td>Was es nicht zu kaufen gibt, baust du dir. Mit KI geht das heute auch ohne Informatikstudium. Ein Beispiel ist meine Haushalts-App <a href="clara.html">Clara Home</a>.</td></tr>
+<tr><td>Es macht Spass</td><td>Man lernt nebenbei viel darüber, wie Internet und Computer wirklich funktionieren. Und es ist ein gutes Gefühl, wenn etwas Eigenes läuft.</td></tr>
+</table>
+
+<h2>Was es braucht</h2>
+<ul>
+<li><strong>Ein kleiner Computer:</strong> gebrauchter Mini-PC oder alter Laptop. Leise und sparsam, im Jahr ungefähr so viel Strom wie eine Lampe, die immer brennt.</li>
+<li><strong>Ein paar Abende Zeit</strong> für den Anfang. Danach meistens nur noch ab und zu ein Update.</li>
+<li><strong>Bereitschaft, dich selbst zu kümmern.</strong> Updates und Sicherheitskopien sind deine Sache. Wer das gar nicht will, ist bei einem Anbieter besser aufgehoben. Das ist völlig in Ordnung.</li>
+</ul>
+
+<h2>Wie du hinkommst</h2>
+<ol class="steps">
+<li><b>Ein Abend: der Computer</b><span>Gebrauchten Mini-PC besorgen, Linux installieren (zum Beispiel Ubuntu), Docker dazu. Damit lassen sich fertige Programme mit wenigen Befehlen starten und wieder entfernen.</span></li>
+<li><b>Zuerst absichern</b><span>Eine Sicherungskopie auf eine zweite Platte einrichten und mit ein paar Testdateien wirklich zurückspielen. Von unterwegs nur über einen privaten Zugang (zum Beispiel Tailscale), nie über offene Ports im Router.</span></li>
+<li><b>Ein Wochenende: die Fotos</b><span>Jetzt kommen echte Daten drauf. Mit einem Programm anfangen, das du täglich brauchst. Bei den meisten ist das Immich: Es sichert die Fotos vom Handy automatisch, mit Alben, Karte und Suche.</span></li>
+<li><b>Danach: was du willst</b><span>Dateien und Kalender (Nextcloud), Papierkram (Paperless), Werbefilter (Pi-hole). Oder deine eigene App: Du beschreibst, was du brauchst, die KI hilft beim Bauen.</span></li>
+</ol>
+<p>Wichtigste Regel: <strong>klein anfangen.</strong> Ein Programm, das du wirklich nutzt, ist mehr wert als zehn, die du pflegen musst.</p>
+
+<h2>Die üblichen Bedenken</h2>
+<details><summary>Ist das nicht zu kompliziert?</summary><p>Vor ein paar Jahren schon eher. Heute gibt es für fast alles fertige Programme mit guter Anleitung, und wenn du hängen bleibst, erklärt dir eine KI den nächsten Schritt. Grundwissen am Computer reicht.</p></details>
+<details><summary>Was, wenn der Computer kaputtgeht?</summary><p>Darum kommt die Sicherungskopie vor den echten Daten. Mit einer getesteten Kopie ist ein Defekt ärgerlich, aber kein Verlust. Noch besser ist eine zweite Kopie ausser Haus.</p></details>
+<details><summary>Ist das sicher?</summary><p>Wenn nichts offen im Internet steht, ist die Angriffsfläche klein. Zugriff von unterwegs nur über einen privaten Zugang, regelmässig Updates. Bei mir sieht niemand den Server, der nicht dazugehört.</p></details>
+<details><summary>Was kostet der Strom?</summary><p>Ein sparsamer Mini-PC braucht im Leerlauf nur wenige Watt. Übers Jahr sind das meist ein paar Dutzend Franken. Mit grossen Festplatten oder vielen Diensten wird es mehr.</p></details>
+<details><summary>Brauche ich dann keine Cloud mehr?</summary><p>Nicht zwingend. Viele behalten E-Mail beim Anbieter und holen nur Fotos und Dateien nach Hause. Du entscheidest, was zurückkommt.</p></details>
+
+<h2>Weiterlesen</h2>
+<ul>
+<li><a href="homeserver.html">Mein Homeserver</a>: Hardware, Programme, Grundregeln und was ich dabei gelernt habe</li>
+<li><a href="clara.html">Clara Home</a>: die eigene App, die so entstanden ist</li>
+<li><a href="claude_vault.html">Claude Code und Wissens-Vault</a>: wie ich mit KI auf dem Server arbeite</li>
+</ul>
+<p>Fragen oder du willst anfangen und weisst nicht wie? Schreib mir an <a href="mailto:kontakt@martin-baumgartner.com">kontakt@martin-baumgartner.com</a>.</p>
+</article>
+<footer>© 2026 Martin Baumgartner · <a href="mailto:kontakt@martin-baumgartner.com">Kontakt</a> · Alle Rechte vorbehalten: Texte, Bilder, Filme und Code dieser Website dürfen nur mit Erlaubnis verwendet werden. Für verlinkte Projekte auf GitHub gelten die Angaben im jeweiligen Repository. · Keine Cookies, kein Tracking. Der Hoster (GitHub Pages, USA) speichert technisch notwendige Server-Protokolle, darunter die IP-Adresse.</footer>
+</main>
+</body>
+</html>

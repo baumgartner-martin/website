@@ -5,6 +5,16 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Vom Konzept zum Teil · Martin Baumgartner</title>
 <meta name="description" content="Wie aus einer Idee ein fertiges Gerät wird: Konstruktion, 3D-Druck und Elektronik von Mini-Stempeluhr und Wetterstation.">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="bilder/symbol_180.png">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Martin Baumgartner">
+<meta property="og:locale" content="de_CH">
+<meta property="og:title" content="Vom Konzept zum Teil">
+<meta property="og:description" content="Wie aus einer Idee ein fertiges Gerät wird: Konstruktion, 3D-Druck und Elektronik von Mini-Stempeluhr und Wetterstation.">
+<meta property="og:url" content="https://martin-baumgartner.com/werkstatt.html">
+<meta property="og:image" content="https://martin-baumgartner.com/bilder/stempeluhr.jpg">
+<meta name="twitter:card" content="summary_large_image">
 <style>
   :root { --bg:#f6f5f2; --card:#fff; --text:#1d1d1f; --muted:#6b6b70; --accent:#c8642d; --line:#e3e1dc; }
   @media (prefers-color-scheme: dark) { :root { --bg:#121214; --card:#1c1c1f; --text:#ececee; --muted:#9c9ca4; --accent:#e8824a; --line:#2a2a2e; } }
@@ -70,7 +80,7 @@
   }
   @media (prefers-reduced-motion: reduce) { .step, .visual img { transition:none; } .hint i { animation:none; } html { scroll-behavior:auto; } }
 </style>
-<link rel="stylesheet" href="stil.css">
+<link rel="stylesheet" href="stil.css?v=8">
 </head>
 <body>
 <div class="progress" id="progress"></div>
@@ -167,7 +177,7 @@
   const clamp = (v,a=0,b=1) => Math.min(b, Math.max(a, v));
   const smooth = t => t*t*(3-2*t);
 
-  // Bildfolgen vorladen (je Kapitel)
+  // Bildfolge eines Kapitels laden (erst, wenn es in die Nähe kommt)
   const loadSeq = dir => Array.from({length: FRAMES}, (_, i) => { const im = new Image(); im.decoding = 'async'; im.src = `${dir}/f${String(i).padStart(3,'0')}.webp`; return im; });
 
   const chapters = [...document.querySelectorAll('.chapter')].map(sec => {
@@ -177,7 +187,7 @@
     return { sec, kind: sec.dataset.kind, steps, dots: [...dots.children],
              imgs: [...sec.querySelectorAll('.visual img')], tags: [...sec.querySelectorAll('.tag')],
              canvas: sec.querySelector('canvas'), lastFrame: -1,
-             frames: sec.dataset.seq ? loadSeq(sec.dataset.seq) : null };
+             frames: null };
   });
 
   function sizeCanvas(c) {
@@ -185,6 +195,7 @@
     c.width = Math.round(r.width * d); c.height = Math.round(r.height * d);
   }
   function drawFrame(ch, idx) {
+    if (!ch.frames) return false;
     const im = ch.frames[idx]; if (!im.complete || !im.naturalWidth) return false;
     const c = ch.canvas, g = c.getContext('2d');
     const s = Math.min(c.width / im.naturalWidth, c.height / im.naturalHeight);
@@ -237,7 +248,9 @@
   const onResize = () => { chapters.forEach(ch => { if (ch.canvas) { sizeCanvas(ch.canvas); ch.lastFrame = -1; } }); update(); };
   window.addEventListener('scroll', onScroll, { passive: true });
   window.addEventListener('resize', onResize);
-  chapters.forEach(ch => { if (ch.frames) ch.frames[0].onload = onResize; });
+  const laden = ch => { if (ch.frames) return; ch.frames = loadSeq(ch.sec.dataset.seq); ch.frames.forEach(im => { im.onload = onScroll; }); };
+  const naehe = new IntersectionObserver(es => es.forEach(e => { if (!e.isIntersecting) return; naehe.unobserve(e.target); laden(chapters.find(ch => ch.sec === e.target)); }), { rootMargin: '60% 0px' });
+  chapters.forEach(ch => { if (ch.kind === 'seq') naehe.observe(ch.sec); });
   onResize();
 })();
 </script>
