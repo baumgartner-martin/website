@@ -83,7 +83,7 @@
 <a class="back" href="index.html#projekte">← Alle Projekte</a>
 <article class="cs">
 <h1>Warum selbst hosten?</h1>
-<p>Selbsthosten heisst: Fotos, Dateien, Kalender und Dokumente liegen auf einem kleinen Computer bei dir zu Hause statt bei einem grossen Anbieter. Klingt nach Technik für Profis. Ist es heute nicht mehr.</p>
+<p>Selbsthosten heisst: Fotos, Dateien, Kalender und Dokumente liegen auf einem Server, den du selbst betreibst, statt bei einem grossen Anbieter. Am schönsten ist ein kleiner Computer bei dir zu Hause, es geht aber auch <a href="#mietserver">gemietet</a>. Klingt nach Technik für Profis. Ist es heute nicht mehr.</p>
 <p>Hier steht, was es bringt, was es kostet und wie du in vier Stufen hinkommst. Wie es bei mir konkret aussieht, zeigt die Seite <a href="homeserver.html">Mein Homeserver</a>.</p>
 
 <h2>Was es bringt</h2>
@@ -103,12 +103,21 @@
 <li><strong>Bereitschaft, dich selbst zu kümmern.</strong> Updates und Sicherheitskopien sind deine Sache. Wer das gar nicht will, ist bei einem Anbieter besser aufgehoben. Das ist völlig in Ordnung.</li>
 </ul>
 
+<h2 id="mietserver">Die Alternative: ein gemieteter Server</h2>
+<p>Du willst kein Gerät zu Hause? Dann kannst du einen Server im Rechenzentrum mieten, oft VPS genannt. Die Programme sind dieselben, der Unterschied liegt beim Ort und bei der Verantwortung.</p>
+<table class="svc">
+<tr><td>Zu Hause</td><td>Einmal kaufen, danach nur Strom. Die Daten liegen bei dir, viel Speicher ist günstig, und Geräte im Heimnetz sind direkt erreichbar. Fällt Strom oder Internet aus, ist von unterwegs nichts erreichbar.</td></tr>
+<tr><td>Gemietet</td><td>Kein Gerät und kein Stromverbrauch zu Hause, meist gute Anbindung. Dafür zahlst du laufend, viel Speicher für Fotos wird schnell teuer, und die Daten liegen auf einem Rechner des Anbieters. Du bestimmst aber, welche Programme darauf laufen.</td></tr>
+</table>
+<p>Um Updates und Sicherungskopien kümmerst du dich meist in beiden Fällen selbst. Ein Mietserver ist ausserdem direkt aus dem Internet erreichbar. Darum dort zuerst die Firewall einrichten und nur den privaten Zugang offen lassen.</p>
+<p>Meine Empfehlung: Für Fotos und alles rund ums Zuhause ein eigener Computer. Zum Ausprobieren oder für eine kleine eigene App kann ein Mietserver genügen.</p>
+
 <h2>Wie du hinkommst</h2>
 <ol class="steps">
-<li><b>Ein Abend: der Computer</b><span>Gebrauchten Mini-PC besorgen, Linux installieren (zum Beispiel Ubuntu), Docker dazu. Damit lassen sich fertige Programme mit wenigen Befehlen starten und wieder entfernen.</span></li>
+<li><b>Ein Abend: der Computer</b><span>Gebrauchten Mini-PC besorgen (oder Server mieten), Linux installieren (zum Beispiel Ubuntu), Docker dazu. Damit lassen sich fertige Programme mit wenigen Befehlen starten und wieder entfernen.</span></li>
 <li><b>Zuerst absichern</b><span>Eine Sicherungskopie auf eine zweite Platte einrichten und mit ein paar Testdateien wirklich zurückspielen. Von unterwegs nur über einen privaten Zugang (zum Beispiel Tailscale), nie über offene Ports im Router.</span></li>
 <li><b>Ein Wochenende: die Fotos</b><span>Jetzt kommen echte Daten drauf. Mit einem Programm anfangen, das du täglich brauchst. Bei den meisten ist das Immich: Es sichert die Fotos vom Handy automatisch, mit Alben, Karte und Suche.</span></li>
-<li><b>Danach: was du willst</b><span>Dateien und Kalender (Nextcloud), Papierkram (Paperless), Werbefilter (Pi-hole). Oder deine eigene App: Du beschreibst, was du brauchst, die KI hilft beim Bauen.</span></li>
+<li><b>Danach: was du willst</b><span>Dateien und Kalender (Nextcloud), Papierkram (Paperless), Werbefilter (Pi-hole). Oder deine eigene App: Du beschreibst, was du brauchst, die KI hilft beim Bauen. Laufen wird sie auf deinem Server, nicht allein auf dem Handy.</span></li>
 </ol>
 <p>Wichtigste Regel: <strong>klein anfangen.</strong> Ein Programm, das du wirklich nutzt, ist mehr wert als zehn, die du pflegen musst.</p>
 
